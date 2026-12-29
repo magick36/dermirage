@@ -1,6 +1,6 @@
 {
  "formato": "tfg-web-datos/1",
- "generado": "2026-12-29T08:27:39+00:00",
+ "generado": "2026-12-29T08:44:54+00:00",
  "notebook": {
   "modulo": "tfg_web.py",
   "version": "2026-12-29",
@@ -50,9 +50,29 @@
     "es": "Sintéticas dirigidas: 5 casillas débiles (v10d)",
     "en": "Targeted synthetic images: 5 weak cells (v10d)"
    }
+  },
+  {
+   "id": "sint_web1",
+   "tipo": "sintetica",
+   "n": 1232,
+   "ruta": "lotes/sint_web1/lote.json",
+   "huella": "252c1c9996f0",
+   "titulo": {
+    "es": "Sintéticas generadas para la web (tanda 1)",
+    "en": "Synthetic images generated for this website (batch 1)"
+   }
   }
  ],
- "series": [],
+ "series": [
+  {
+   "id": "cfg",
+   "ruta": "series/cfg/serie.json"
+  },
+  {
+   "id": "pasos",
+   "ruta": "series/pasos/serie.json"
+  }
+ ],
  "nube": "nube/nube.json",
  "fondo_nube": "nube/fondo_train.json",
  "tfg": {

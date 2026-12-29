@@ -1,0 +1,932 @@
+{
+ "id": "pasos",
+ "pasos_totales": 31,
+ "muestreador": "PNDM",
+ "cfg": 2.5,
+ "generador": {
+  "base": "CompVis/stable-diffusion-v1-4",
+  "lora": "abl3_largo15k@15000",
+  "muestreador": "PNDM",
+  "pasos": 30,
+  "cfg": 2.5,
+  "resolucion": 256
+ },
+ "grupos": [
+  {
+   "dx": "akiec",
+   "localization": "face",
+   "region": "head",
+   "age": 65,
+   "sex": "female",
+   "prompt": "dermoscopic image of an actinic keratosis on the face of a 65-year-old woman",
+   "seed": 29000000,
+   "sim_train": 0.8251,
+   "frames": [
+    {
+     "paso": 1,
+     "img256": "img256/pasos-akiec-29000000-p01.webp"
+    },
+    {
+     "paso": 4,
+     "img256": "img256/pasos-akiec-29000000-p04.webp"
+    },
+    {
+     "paso": 6,
+     "img256": "img256/pasos-akiec-29000000-p06.webp"
+    },
+    {
+     "paso": 9,
+     "img256": "img256/pasos-akiec-29000000-p09.webp"
+    },
+    {
+     "paso": 12,
+     "img256": "img256/pasos-akiec-29000000-p12.webp"
+    },
+    {
+     "paso": 14,
+     "img256": "img256/pasos-akiec-29000000-p14.webp"
+    },
+    {
+     "paso": 17,
+     "img256": "img256/pasos-akiec-29000000-p17.webp"
+    },
+    {
+     "paso": 19,
+     "img256": "img256/pasos-akiec-29000000-p19.webp"
+    },
+    {
+     "paso": 22,
+     "img256": "img256/pasos-akiec-29000000-p22.webp"
+    },
+    {
+     "paso": 25,
+     "img256": "img256/pasos-akiec-29000000-p25.webp"
+    },
+    {
+     "paso": 27,
+     "img256": "img256/pasos-akiec-29000000-p27.webp"
+    },
+    {
+     "paso": 30,
+     "img256": "img256/pasos-akiec-29000000-p30.webp"
+    },
+    {
+     "paso": 31,
+     "img256": "img256/pasos-akiec-29000000-final.webp",
+     "final": true
+    }
+   ]
+  },
+  {
+   "dx": "akiec",
+   "localization": "face",
+   "region": "head",
+   "age": 55,
+   "sex": "female",
+   "prompt": "dermoscopic image of an actinic keratosis on the face of a 55-year-old woman",
+   "seed": 29000001,
+   "sim_train": 0.7296,
+   "frames": [
+    {
+     "paso": 1,
+     "img256": "img256/pasos-akiec-29000001-p01.webp"
+    },
+    {
+     "paso": 4,
+     "img256": "img256/pasos-akiec-29000001-p04.webp"
+    },
+    {
+     "paso": 6,
+     "img256": "img256/pasos-akiec-29000001-p06.webp"
+    },
+    {
+     "paso": 9,
+     "img256": "img256/pasos-akiec-29000001-p09.webp"
+    },
+    {
+     "paso": 12,
+     "img256": "img256/pasos-akiec-29000001-p12.webp"
+    },
+    {
+     "paso": 14,
+     "img256": "img256/pasos-akiec-29000001-p14.webp"
+    },
+    {
+     "paso": 17,
+     "img256": "img256/pasos-akiec-29000001-p17.webp"
+    },
+    {
+     "paso": 19,
+     "img256": "img256/pasos-akiec-29000001-p19.webp"
+    },
+    {
+     "paso": 22,
+     "img256": "img256/pasos-akiec-29000001-p22.webp"
+    },
+    {
+     "paso": 25,
+     "img256": "img256/pasos-akiec-29000001-p25.webp"
+    },
+    {
+     "paso": 27,
+     "img256": "img256/pasos-akiec-29000001-p27.webp"
+    },
+    {
+     "paso": 30,
+     "img256": "img256/pasos-akiec-29000001-p30.webp"
+    },
+    {
+     "paso": 31,
+     "img256": "img256/pasos-akiec-29000001-final.webp",
+     "final": true
+    }
+   ]
+  },
+  {
+   "dx": "bcc",
+   "localization": "back",
+   "region": "trunk",
+   "age": 55,
+   "sex": "female",
+   "prompt": "dermoscopic image of a basal cell carcinoma on the back of a 55-year-old woman",
+   "seed": 29001000,
+   "sim_train": 0.8634,
+   "frames": [
+    {
+     "paso": 1,
+     "img256": "img256/pasos-bcc-29001000-p01.webp"
+    },
+    {
+     "paso": 4,
+     "img256": "img256/pasos-bcc-29001000-p04.webp"
+    },
+    {
+     "paso": 6,
+     "img256": "img256/pasos-bcc-29001000-p06.webp"
+    },
+    {
+     "paso": 9,
+     "img256": "img256/pasos-bcc-29001000-p09.webp"
+    },
+    {
+     "paso": 12,
+     "img256": "img256/pasos-bcc-29001000-p12.webp"
+    },
+    {
+     "paso": 14,
+     "img256": "img256/pasos-bcc-29001000-p14.webp"
+    },
+    {
+     "paso": 17,
+     "img256": "img256/pasos-bcc-29001000-p17.webp"
+    },
+    {
+     "paso": 19,
+     "img256": "img256/pasos-bcc-29001000-p19.webp"
+    },
+    {
+     "paso": 22,
+     "img256": "img256/pasos-bcc-29001000-p22.webp"
+    },
+    {
+     "paso": 25,
+     "img256": "img256/pasos-bcc-29001000-p25.webp"
+    },
+    {
+     "paso": 27,
+     "img256": "img256/pasos-bcc-29001000-p27.webp"
+    },
+    {
+     "paso": 30,
+     "img256": "img256/pasos-bcc-29001000-p30.webp"
+    },
+    {
+     "paso": 31,
+     "img256": "img256/pasos-bcc-29001000-final.webp",
+     "final": true
+    }
+   ]
+  },
+  {
+   "dx": "bcc",
+   "localization": "back",
+   "region": "trunk",
+   "age": 75,
+   "sex": "male",
+   "prompt": "dermoscopic image of a basal cell carcinoma on the back of a 75-year-old man",
+   "seed": 29001001,
+   "sim_train": 0.7967,
+   "frames": [
+    {
+     "paso": 1,
+     "img256": "img256/pasos-bcc-29001001-p01.webp"
+    },
+    {
+     "paso": 4,
+     "img256": "img256/pasos-bcc-29001001-p04.webp"
+    },
+    {
+     "paso": 6,
+     "img256": "img256/pasos-bcc-29001001-p06.webp"
+    },
+    {
+     "paso": 9,
+     "img256": "img256/pasos-bcc-29001001-p09.webp"
+    },
+    {
+     "paso": 12,
+     "img256": "img256/pasos-bcc-29001001-p12.webp"
+    },
+    {
+     "paso": 14,
+     "img256": "img256/pasos-bcc-29001001-p14.webp"
+    },
+    {
+     "paso": 17,
+     "img256": "img256/pasos-bcc-29001001-p17.webp"
+    },
+    {
+     "paso": 19,
+     "img256": "img256/pasos-bcc-29001001-p19.webp"
+    },
+    {
+     "paso": 22,
+     "img256": "img256/pasos-bcc-29001001-p22.webp"
+    },
+    {
+     "paso": 25,
+     "img256": "img256/pasos-bcc-29001001-p25.webp"
+    },
+    {
+     "paso": 27,
+     "img256": "img256/pasos-bcc-29001001-p27.webp"
+    },
+    {
+     "paso": 30,
+     "img256": "img256/pasos-bcc-29001001-p30.webp"
+    },
+    {
+     "paso": 31,
+     "img256": "img256/pasos-bcc-29001001-final.webp",
+     "final": true
+    }
+   ]
+  },
+  {
+   "dx": "bkl",
+   "localization": "face",
+   "region": "head",
+   "age": 60,
+   "sex": "female",
+   "prompt": "dermoscopic image of a benign keratosis on the face of a 60-year-old woman",
+   "seed": 29002000,
+   "sim_train": 0.87,
+   "frames": [
+    {
+     "paso": 1,
+     "img256": "img256/pasos-bkl-29002000-p01.webp"
+    },
+    {
+     "paso": 4,
+     "img256": "img256/pasos-bkl-29002000-p04.webp"
+    },
+    {
+     "paso": 6,
+     "img256": "img256/pasos-bkl-29002000-p06.webp"
+    },
+    {
+     "paso": 9,
+     "img256": "img256/pasos-bkl-29002000-p09.webp"
+    },
+    {
+     "paso": 12,
+     "img256": "img256/pasos-bkl-29002000-p12.webp"
+    },
+    {
+     "paso": 14,
+     "img256": "img256/pasos-bkl-29002000-p14.webp"
+    },
+    {
+     "paso": 17,
+     "img256": "img256/pasos-bkl-29002000-p17.webp"
+    },
+    {
+     "paso": 19,
+     "img256": "img256/pasos-bkl-29002000-p19.webp"
+    },
+    {
+     "paso": 22,
+     "img256": "img256/pasos-bkl-29002000-p22.webp"
+    },
+    {
+     "paso": 25,
+     "img256": "img256/pasos-bkl-29002000-p25.webp"
+    },
+    {
+     "paso": 27,
+     "img256": "img256/pasos-bkl-29002000-p27.webp"
+    },
+    {
+     "paso": 30,
+     "img256": "img256/pasos-bkl-29002000-p30.webp"
+    },
+    {
+     "paso": 31,
+     "img256": "img256/pasos-bkl-29002000-final.webp",
+     "final": true
+    }
+   ]
+  },
+  {
+   "dx": "bkl",
+   "localization": "face",
+   "region": "head",
+   "age": 65,
+   "sex": "female",
+   "prompt": "dermoscopic image of a benign keratosis on the face of a 65-year-old woman",
+   "seed": 29002001,
+   "sim_train": 0.8667,
+   "frames": [
+    {
+     "paso": 1,
+     "img256": "img256/pasos-bkl-29002001-p01.webp"
+    },
+    {
+     "paso": 4,
+     "img256": "img256/pasos-bkl-29002001-p04.webp"
+    },
+    {
+     "paso": 6,
+     "img256": "img256/pasos-bkl-29002001-p06.webp"
+    },
+    {
+     "paso": 9,
+     "img256": "img256/pasos-bkl-29002001-p09.webp"
+    },
+    {
+     "paso": 12,
+     "img256": "img256/pasos-bkl-29002001-p12.webp"
+    },
+    {
+     "paso": 14,
+     "img256": "img256/pasos-bkl-29002001-p14.webp"
+    },
+    {
+     "paso": 17,
+     "img256": "img256/pasos-bkl-29002001-p17.webp"
+    },
+    {
+     "paso": 19,
+     "img256": "img256/pasos-bkl-29002001-p19.webp"
+    },
+    {
+     "paso": 22,
+     "img256": "img256/pasos-bkl-29002001-p22.webp"
+    },
+    {
+     "paso": 25,
+     "img256": "img256/pasos-bkl-29002001-p25.webp"
+    },
+    {
+     "paso": 27,
+     "img256": "img256/pasos-bkl-29002001-p27.webp"
+    },
+    {
+     "paso": 30,
+     "img256": "img256/pasos-bkl-29002001-p30.webp"
+    },
+    {
+     "paso": 31,
+     "img256": "img256/pasos-bkl-29002001-final.webp",
+     "final": true
+    }
+   ]
+  },
+  {
+   "dx": "df",
+   "localization": "lower extremity",
+   "region": "extremities",
+   "age": 45,
+   "sex": "female",
+   "prompt": "dermoscopic image of a dermatofibroma on the leg of a 45-year-old woman",
+   "seed": 29003000,
+   "sim_train": 0.8109,
+   "frames": [
+    {
+     "paso": 1,
+     "img256": "img256/pasos-df-29003000-p01.webp"
+    },
+    {
+     "paso": 4,
+     "img256": "img256/pasos-df-29003000-p04.webp"
+    },
+    {
+     "paso": 6,
+     "img256": "img256/pasos-df-29003000-p06.webp"
+    },
+    {
+     "paso": 9,
+     "img256": "img256/pasos-df-29003000-p09.webp"
+    },
+    {
+     "paso": 12,
+     "img256": "img256/pasos-df-29003000-p12.webp"
+    },
+    {
+     "paso": 14,
+     "img256": "img256/pasos-df-29003000-p14.webp"
+    },
+    {
+     "paso": 17,
+     "img256": "img256/pasos-df-29003000-p17.webp"
+    },
+    {
+     "paso": 19,
+     "img256": "img256/pasos-df-29003000-p19.webp"
+    },
+    {
+     "paso": 22,
+     "img256": "img256/pasos-df-29003000-p22.webp"
+    },
+    {
+     "paso": 25,
+     "img256": "img256/pasos-df-29003000-p25.webp"
+    },
+    {
+     "paso": 27,
+     "img256": "img256/pasos-df-29003000-p27.webp"
+    },
+    {
+     "paso": 30,
+     "img256": "img256/pasos-df-29003000-p30.webp"
+    },
+    {
+     "paso": 31,
+     "img256": "img256/pasos-df-29003000-final.webp",
+     "final": true
+    }
+   ]
+  },
+  {
+   "dx": "df",
+   "localization": "lower extremity",
+   "region": "extremities",
+   "age": 45,
+   "sex": "male",
+   "prompt": "dermoscopic image of a dermatofibroma on the leg of a 45-year-old man",
+   "seed": 29003001,
+   "sim_train": 0.8283,
+   "frames": [
+    {
+     "paso": 1,
+     "img256": "img256/pasos-df-29003001-p01.webp"
+    },
+    {
+     "paso": 4,
+     "img256": "img256/pasos-df-29003001-p04.webp"
+    },
+    {
+     "paso": 6,
+     "img256": "img256/pasos-df-29003001-p06.webp"
+    },
+    {
+     "paso": 9,
+     "img256": "img256/pasos-df-29003001-p09.webp"
+    },
+    {
+     "paso": 12,
+     "img256": "img256/pasos-df-29003001-p12.webp"
+    },
+    {
+     "paso": 14,
+     "img256": "img256/pasos-df-29003001-p14.webp"
+    },
+    {
+     "paso": 17,
+     "img256": "img256/pasos-df-29003001-p17.webp"
+    },
+    {
+     "paso": 19,
+     "img256": "img256/pasos-df-29003001-p19.webp"
+    },
+    {
+     "paso": 22,
+     "img256": "img256/pasos-df-29003001-p22.webp"
+    },
+    {
+     "paso": 25,
+     "img256": "img256/pasos-df-29003001-p25.webp"
+    },
+    {
+     "paso": 27,
+     "img256": "img256/pasos-df-29003001-p27.webp"
+    },
+    {
+     "paso": 30,
+     "img256": "img256/pasos-df-29003001-p30.webp"
+    },
+    {
+     "paso": 31,
+     "img256": "img256/pasos-df-29003001-final.webp",
+     "final": true
+    }
+   ]
+  },
+  {
+   "dx": "mel",
+   "localization": "back",
+   "region": "trunk",
+   "age": 60,
+   "sex": "female",
+   "prompt": "dermoscopic image of a melanoma on the back of a 60-year-old woman",
+   "seed": 29004000,
+   "sim_train": 0.8642,
+   "frames": [
+    {
+     "paso": 1,
+     "img256": "img256/pasos-mel-29004000-p01.webp"
+    },
+    {
+     "paso": 4,
+     "img256": "img256/pasos-mel-29004000-p04.webp"
+    },
+    {
+     "paso": 6,
+     "img256": "img256/pasos-mel-29004000-p06.webp"
+    },
+    {
+     "paso": 9,
+     "img256": "img256/pasos-mel-29004000-p09.webp"
+    },
+    {
+     "paso": 12,
+     "img256": "img256/pasos-mel-29004000-p12.webp"
+    },
+    {
+     "paso": 14,
+     "img256": "img256/pasos-mel-29004000-p14.webp"
+    },
+    {
+     "paso": 17,
+     "img256": "img256/pasos-mel-29004000-p17.webp"
+    },
+    {
+     "paso": 19,
+     "img256": "img256/pasos-mel-29004000-p19.webp"
+    },
+    {
+     "paso": 22,
+     "img256": "img256/pasos-mel-29004000-p22.webp"
+    },
+    {
+     "paso": 25,
+     "img256": "img256/pasos-mel-29004000-p25.webp"
+    },
+    {
+     "paso": 27,
+     "img256": "img256/pasos-mel-29004000-p27.webp"
+    },
+    {
+     "paso": 30,
+     "img256": "img256/pasos-mel-29004000-p30.webp"
+    },
+    {
+     "paso": 31,
+     "img256": "img256/pasos-mel-29004000-final.webp",
+     "final": true
+    }
+   ]
+  },
+  {
+   "dx": "mel",
+   "localization": "back",
+   "region": "trunk",
+   "age": 45,
+   "sex": "male",
+   "prompt": "dermoscopic image of a melanoma on the back of a 45-year-old man",
+   "seed": 29004001,
+   "sim_train": 0.8736,
+   "frames": [
+    {
+     "paso": 1,
+     "img256": "img256/pasos-mel-29004001-p01.webp"
+    },
+    {
+     "paso": 4,
+     "img256": "img256/pasos-mel-29004001-p04.webp"
+    },
+    {
+     "paso": 6,
+     "img256": "img256/pasos-mel-29004001-p06.webp"
+    },
+    {
+     "paso": 9,
+     "img256": "img256/pasos-mel-29004001-p09.webp"
+    },
+    {
+     "paso": 12,
+     "img256": "img256/pasos-mel-29004001-p12.webp"
+    },
+    {
+     "paso": 14,
+     "img256": "img256/pasos-mel-29004001-p14.webp"
+    },
+    {
+     "paso": 17,
+     "img256": "img256/pasos-mel-29004001-p17.webp"
+    },
+    {
+     "paso": 19,
+     "img256": "img256/pasos-mel-29004001-p19.webp"
+    },
+    {
+     "paso": 22,
+     "img256": "img256/pasos-mel-29004001-p22.webp"
+    },
+    {
+     "paso": 25,
+     "img256": "img256/pasos-mel-29004001-p25.webp"
+    },
+    {
+     "paso": 27,
+     "img256": "img256/pasos-mel-29004001-p27.webp"
+    },
+    {
+     "paso": 30,
+     "img256": "img256/pasos-mel-29004001-p30.webp"
+    },
+    {
+     "paso": 31,
+     "img256": "img256/pasos-mel-29004001-final.webp",
+     "final": true
+    }
+   ]
+  },
+  {
+   "dx": "nv",
+   "localization": "back",
+   "region": "trunk",
+   "age": 35,
+   "sex": "female",
+   "prompt": "dermoscopic image of a melanocytic nevus on the back of a 35-year-old woman",
+   "seed": 29005000,
+   "sim_train": 0.5393,
+   "frames": [
+    {
+     "paso": 1,
+     "img256": "img256/pasos-nv-29005000-p01.webp"
+    },
+    {
+     "paso": 4,
+     "img256": "img256/pasos-nv-29005000-p04.webp"
+    },
+    {
+     "paso": 6,
+     "img256": "img256/pasos-nv-29005000-p06.webp"
+    },
+    {
+     "paso": 9,
+     "img256": "img256/pasos-nv-29005000-p09.webp"
+    },
+    {
+     "paso": 12,
+     "img256": "img256/pasos-nv-29005000-p12.webp"
+    },
+    {
+     "paso": 14,
+     "img256": "img256/pasos-nv-29005000-p14.webp"
+    },
+    {
+     "paso": 17,
+     "img256": "img256/pasos-nv-29005000-p17.webp"
+    },
+    {
+     "paso": 19,
+     "img256": "img256/pasos-nv-29005000-p19.webp"
+    },
+    {
+     "paso": 22,
+     "img256": "img256/pasos-nv-29005000-p22.webp"
+    },
+    {
+     "paso": 25,
+     "img256": "img256/pasos-nv-29005000-p25.webp"
+    },
+    {
+     "paso": 27,
+     "img256": "img256/pasos-nv-29005000-p27.webp"
+    },
+    {
+     "paso": 30,
+     "img256": "img256/pasos-nv-29005000-p30.webp"
+    },
+    {
+     "paso": 31,
+     "img256": "img256/pasos-nv-29005000-final.webp",
+     "final": true
+    }
+   ]
+  },
+  {
+   "dx": "nv",
+   "localization": "back",
+   "region": "trunk",
+   "age": 65,
+   "sex": "male",
+   "prompt": "dermoscopic image of a melanocytic nevus on the back of a 65-year-old man",
+   "seed": 29005001,
+   "sim_train": 0.8423,
+   "frames": [
+    {
+     "paso": 1,
+     "img256": "img256/pasos-nv-29005001-p01.webp"
+    },
+    {
+     "paso": 4,
+     "img256": "img256/pasos-nv-29005001-p04.webp"
+    },
+    {
+     "paso": 6,
+     "img256": "img256/pasos-nv-29005001-p06.webp"
+    },
+    {
+     "paso": 9,
+     "img256": "img256/pasos-nv-29005001-p09.webp"
+    },
+    {
+     "paso": 12,
+     "img256": "img256/pasos-nv-29005001-p12.webp"
+    },
+    {
+     "paso": 14,
+     "img256": "img256/pasos-nv-29005001-p14.webp"
+    },
+    {
+     "paso": 17,
+     "img256": "img256/pasos-nv-29005001-p17.webp"
+    },
+    {
+     "paso": 19,
+     "img256": "img256/pasos-nv-29005001-p19.webp"
+    },
+    {
+     "paso": 22,
+     "img256": "img256/pasos-nv-29005001-p22.webp"
+    },
+    {
+     "paso": 25,
+     "img256": "img256/pasos-nv-29005001-p25.webp"
+    },
+    {
+     "paso": 27,
+     "img256": "img256/pasos-nv-29005001-p27.webp"
+    },
+    {
+     "paso": 30,
+     "img256": "img256/pasos-nv-29005001-p30.webp"
+    },
+    {
+     "paso": 31,
+     "img256": "img256/pasos-nv-29005001-final.webp",
+     "final": true
+    }
+   ]
+  },
+  {
+   "dx": "vasc",
+   "localization": "trunk",
+   "region": "trunk",
+   "age": 50,
+   "sex": "male",
+   "prompt": "dermoscopic image of a vascular lesion on the trunk of a 50-year-old man",
+   "seed": 29006000,
+   "sim_train": 0.7554,
+   "frames": [
+    {
+     "paso": 1,
+     "img256": "img256/pasos-vasc-29006000-p01.webp"
+    },
+    {
+     "paso": 4,
+     "img256": "img256/pasos-vasc-29006000-p04.webp"
+    },
+    {
+     "paso": 6,
+     "img256": "img256/pasos-vasc-29006000-p06.webp"
+    },
+    {
+     "paso": 9,
+     "img256": "img256/pasos-vasc-29006000-p09.webp"
+    },
+    {
+     "paso": 12,
+     "img256": "img256/pasos-vasc-29006000-p12.webp"
+    },
+    {
+     "paso": 14,
+     "img256": "img256/pasos-vasc-29006000-p14.webp"
+    },
+    {
+     "paso": 17,
+     "img256": "img256/pasos-vasc-29006000-p17.webp"
+    },
+    {
+     "paso": 19,
+     "img256": "img256/pasos-vasc-29006000-p19.webp"
+    },
+    {
+     "paso": 22,
+     "img256": "img256/pasos-vasc-29006000-p22.webp"
+    },
+    {
+     "paso": 25,
+     "img256": "img256/pasos-vasc-29006000-p25.webp"
+    },
+    {
+     "paso": 27,
+     "img256": "img256/pasos-vasc-29006000-p27.webp"
+    },
+    {
+     "paso": 30,
+     "img256": "img256/pasos-vasc-29006000-p30.webp"
+    },
+    {
+     "paso": 31,
+     "img256": "img256/pasos-vasc-29006000-final.webp",
+     "final": true
+    }
+   ]
+  },
+  {
+   "dx": "vasc",
+   "localization": "trunk",
+   "region": "trunk",
+   "age": 10,
+   "sex": "male",
+   "prompt": "dermoscopic image of a vascular lesion on the trunk of a 10-year-old boy",
+   "seed": 29006001,
+   "sim_train": 0.6475,
+   "frames": [
+    {
+     "paso": 1,
+     "img256": "img256/pasos-vasc-29006001-p01.webp"
+    },
+    {
+     "paso": 4,
+     "img256": "img256/pasos-vasc-29006001-p04.webp"
+    },
+    {
+     "paso": 6,
+     "img256": "img256/pasos-vasc-29006001-p06.webp"
+    },
+    {
+     "paso": 9,
+     "img256": "img256/pasos-vasc-29006001-p09.webp"
+    },
+    {
+     "paso": 12,
+     "img256": "img256/pasos-vasc-29006001-p12.webp"
+    },
+    {
+     "paso": 14,
+     "img256": "img256/pasos-vasc-29006001-p14.webp"
+    },
+    {
+     "paso": 17,
+     "img256": "img256/pasos-vasc-29006001-p17.webp"
+    },
+    {
+     "paso": 19,
+     "img256": "img256/pasos-vasc-29006001-p19.webp"
+    },
+    {
+     "paso": 22,
+     "img256": "img256/pasos-vasc-29006001-p22.webp"
+    },
+    {
+     "paso": 25,
+     "img256": "img256/pasos-vasc-29006001-p25.webp"
+    },
+    {
+     "paso": 27,
+     "img256": "img256/pasos-vasc-29006001-p27.webp"
+    },
+    {
+     "paso": 30,
+     "img256": "img256/pasos-vasc-29006001-p30.webp"
+    },
+    {
+     "paso": 31,
+     "img256": "img256/pasos-vasc-29006001-final.webp",
+     "final": true
+    }
+   ]
+  }
+ ],
+ "nota": {
+  "es": "Cada fotograma es el estado intermedio de la generación, decodificado; el último es la imagen terminada.",
+  "en": "Each frame is the decoded intermediate state of the generation; the last one is the finished image."
+ },
+ "creado": "2026-12-29 08:44:30",
+ "web_version": "2026-12-29"
+}

@@ -1,0 +1,686 @@
+{
+ "id": "cfg",
+ "valores": [
+  1.0,
+  1.5,
+  2.5,
+  4.0,
+  7.5,
+  12.0
+ ],
+ "elegido": 2.5,
+ "generador": {
+  "base": "CompVis/stable-diffusion-v1-4",
+  "lora": "abl3_largo15k@15000",
+  "muestreador": "PNDM",
+  "pasos": 30,
+  "cfg": 2.5,
+  "resolucion": 256
+ },
+ "grupos": [
+  {
+   "dx": "akiec",
+   "localization": "face",
+   "region": "head",
+   "age": 65,
+   "sex": "female",
+   "prompt": "dermoscopic image of an actinic keratosis on the face of a 65-year-old woman",
+   "seed": 29500000,
+   "frames": [
+    {
+     "cfg": 1.0,
+     "img256": "img256/cfg-akiec-29500000-cfg1_0.webp",
+     "negra": false,
+     "sim_train": 0.8457
+    },
+    {
+     "cfg": 1.5,
+     "img256": "img256/cfg-akiec-29500000-cfg1_5.webp",
+     "negra": false,
+     "sim_train": 0.8006
+    },
+    {
+     "cfg": 2.5,
+     "img256": "img256/cfg-akiec-29500000-cfg2_5.webp",
+     "negra": false,
+     "sim_train": 0.7545
+    },
+    {
+     "cfg": 4.0,
+     "img256": "img256/cfg-akiec-29500000-cfg4_0.webp",
+     "negra": false,
+     "sim_train": 0.7996
+    },
+    {
+     "cfg": 7.5,
+     "img256": "img256/cfg-akiec-29500000-cfg7_5.webp",
+     "negra": false,
+     "sim_train": 0.7832
+    },
+    {
+     "cfg": 12.0,
+     "img256": "img256/cfg-akiec-29500000-cfg12_0.webp",
+     "negra": false,
+     "sim_train": 0.7781
+    }
+   ]
+  },
+  {
+   "dx": "akiec",
+   "localization": "face",
+   "region": "head",
+   "age": 55,
+   "sex": "female",
+   "prompt": "dermoscopic image of an actinic keratosis on the face of a 55-year-old woman",
+   "seed": 29500001,
+   "frames": [
+    {
+     "cfg": 1.0,
+     "img256": "img256/cfg-akiec-29500001-cfg1_0.webp",
+     "negra": false,
+     "sim_train": 0.6264
+    },
+    {
+     "cfg": 1.5,
+     "img256": "img256/cfg-akiec-29500001-cfg1_5.webp",
+     "negra": false,
+     "sim_train": 0.6465
+    },
+    {
+     "cfg": 2.5,
+     "img256": "img256/cfg-akiec-29500001-cfg2_5.webp",
+     "negra": false,
+     "sim_train": 0.7166
+    },
+    {
+     "cfg": 4.0,
+     "img256": "img256/cfg-akiec-29500001-cfg4_0.webp",
+     "negra": false,
+     "sim_train": 0.7658
+    },
+    {
+     "cfg": 7.5,
+     "img256": "img256/cfg-akiec-29500001-cfg7_5.webp",
+     "negra": false,
+     "sim_train": 0.726
+    },
+    {
+     "cfg": 12.0,
+     "img256": "img256/cfg-akiec-29500001-cfg12_0.webp",
+     "negra": false,
+     "sim_train": 0.6468
+    }
+   ]
+  },
+  {
+   "dx": "bcc",
+   "localization": "back",
+   "region": "trunk",
+   "age": 55,
+   "sex": "female",
+   "prompt": "dermoscopic image of a basal cell carcinoma on the back of a 55-year-old woman",
+   "seed": 29501000,
+   "frames": [
+    {
+     "cfg": 1.0,
+     "img256": "img256/cfg-bcc-29501000-cfg1_0.webp",
+     "negra": false,
+     "sim_train": 0.6471
+    },
+    {
+     "cfg": 1.5,
+     "img256": "img256/cfg-bcc-29501000-cfg1_5.webp",
+     "negra": false,
+     "sim_train": 0.6792
+    },
+    {
+     "cfg": 2.5,
+     "img256": "img256/cfg-bcc-29501000-cfg2_5.webp",
+     "negra": false,
+     "sim_train": 0.6805
+    },
+    {
+     "cfg": 4.0,
+     "img256": "img256/cfg-bcc-29501000-cfg4_0.webp",
+     "negra": false,
+     "sim_train": 0.6397
+    },
+    {
+     "cfg": 7.5,
+     "img256": "img256/cfg-bcc-29501000-cfg7_5.webp",
+     "negra": false,
+     "sim_train": 0.7157
+    },
+    {
+     "cfg": 12.0,
+     "img256": "img256/cfg-bcc-29501000-cfg12_0.webp",
+     "negra": false,
+     "sim_train": 0.8231
+    }
+   ]
+  },
+  {
+   "dx": "bcc",
+   "localization": "back",
+   "region": "trunk",
+   "age": 75,
+   "sex": "male",
+   "prompt": "dermoscopic image of a basal cell carcinoma on the back of a 75-year-old man",
+   "seed": 29501001,
+   "frames": [
+    {
+     "cfg": 1.0,
+     "img256": "img256/cfg-bcc-29501001-cfg1_0.webp",
+     "negra": false,
+     "sim_train": 0.8616
+    },
+    {
+     "cfg": 1.5,
+     "img256": "img256/cfg-bcc-29501001-cfg1_5.webp",
+     "negra": false,
+     "sim_train": 0.8581
+    },
+    {
+     "cfg": 2.5,
+     "img256": "img256/cfg-bcc-29501001-cfg2_5.webp",
+     "negra": false,
+     "sim_train": 0.8647
+    },
+    {
+     "cfg": 4.0,
+     "img256": "img256/cfg-bcc-29501001-cfg4_0.webp",
+     "negra": false,
+     "sim_train": 0.8562
+    },
+    {
+     "cfg": 7.5,
+     "img256": "img256/cfg-bcc-29501001-cfg7_5.webp",
+     "negra": false,
+     "sim_train": 0.7707
+    },
+    {
+     "cfg": 12.0,
+     "img256": "img256/cfg-bcc-29501001-cfg12_0.webp",
+     "negra": false,
+     "sim_train": 0.8029
+    }
+   ]
+  },
+  {
+   "dx": "bkl",
+   "localization": "face",
+   "region": "head",
+   "age": 60,
+   "sex": "female",
+   "prompt": "dermoscopic image of a benign keratosis on the face of a 60-year-old woman",
+   "seed": 29502000,
+   "frames": [
+    {
+     "cfg": 1.0,
+     "img256": "img256/cfg-bkl-29502000-cfg1_0.webp",
+     "negra": false,
+     "sim_train": 0.7679
+    },
+    {
+     "cfg": 1.5,
+     "img256": "img256/cfg-bkl-29502000-cfg1_5.webp",
+     "negra": false,
+     "sim_train": 0.7362
+    },
+    {
+     "cfg": 2.5,
+     "img256": "img256/cfg-bkl-29502000-cfg2_5.webp",
+     "negra": false,
+     "sim_train": 0.7147
+    },
+    {
+     "cfg": 4.0,
+     "img256": "img256/cfg-bkl-29502000-cfg4_0.webp",
+     "negra": false,
+     "sim_train": 0.6519
+    },
+    {
+     "cfg": 7.5,
+     "img256": "img256/cfg-bkl-29502000-cfg7_5.webp",
+     "negra": false,
+     "sim_train": 0.5083
+    },
+    {
+     "cfg": 12.0,
+     "img256": "img256/cfg-bkl-29502000-cfg12_0.webp",
+     "negra": false,
+     "sim_train": 0.526
+    }
+   ]
+  },
+  {
+   "dx": "bkl",
+   "localization": "face",
+   "region": "head",
+   "age": 65,
+   "sex": "female",
+   "prompt": "dermoscopic image of a benign keratosis on the face of a 65-year-old woman",
+   "seed": 29502001,
+   "frames": [
+    {
+     "cfg": 1.0,
+     "img256": "img256/cfg-bkl-29502001-cfg1_0.webp",
+     "negra": false,
+     "sim_train": 0.8267
+    },
+    {
+     "cfg": 1.5,
+     "img256": "img256/cfg-bkl-29502001-cfg1_5.webp",
+     "negra": false,
+     "sim_train": 0.8283
+    },
+    {
+     "cfg": 2.5,
+     "img256": "img256/cfg-bkl-29502001-cfg2_5.webp",
+     "negra": false,
+     "sim_train": 0.7458
+    },
+    {
+     "cfg": 4.0,
+     "img256": "img256/cfg-bkl-29502001-cfg4_0.webp",
+     "negra": false,
+     "sim_train": 0.6804
+    },
+    {
+     "cfg": 7.5,
+     "img256": "img256/cfg-bkl-29502001-cfg7_5.webp",
+     "negra": false,
+     "sim_train": 0.6096
+    },
+    {
+     "cfg": 12.0,
+     "img256": "img256/cfg-bkl-29502001-cfg12_0.webp",
+     "negra": false,
+     "sim_train": 0.5799
+    }
+   ]
+  },
+  {
+   "dx": "df",
+   "localization": "lower extremity",
+   "region": "extremities",
+   "age": 45,
+   "sex": "female",
+   "prompt": "dermoscopic image of a dermatofibroma on the leg of a 45-year-old woman",
+   "seed": 29503000,
+   "frames": [
+    {
+     "cfg": 1.0,
+     "img256": "img256/cfg-df-29503000-cfg1_0.webp",
+     "negra": false,
+     "sim_train": 0.8676
+    },
+    {
+     "cfg": 1.5,
+     "img256": "img256/cfg-df-29503000-cfg1_5.webp",
+     "negra": false,
+     "sim_train": 0.8975
+    },
+    {
+     "cfg": 2.5,
+     "img256": "img256/cfg-df-29503000-cfg2_5.webp",
+     "negra": false,
+     "sim_train": 0.8238
+    },
+    {
+     "cfg": 4.0,
+     "img256": "img256/cfg-df-29503000-cfg4_0.webp",
+     "negra": false,
+     "sim_train": 0.7471
+    },
+    {
+     "cfg": 7.5,
+     "img256": "img256/cfg-df-29503000-cfg7_5.webp",
+     "negra": false,
+     "sim_train": 0.5893
+    },
+    {
+     "cfg": 12.0,
+     "img256": "img256/cfg-df-29503000-cfg12_0.webp",
+     "negra": false,
+     "sim_train": 0.6075
+    }
+   ]
+  },
+  {
+   "dx": "df",
+   "localization": "lower extremity",
+   "region": "extremities",
+   "age": 45,
+   "sex": "male",
+   "prompt": "dermoscopic image of a dermatofibroma on the leg of a 45-year-old man",
+   "seed": 29503001,
+   "frames": [
+    {
+     "cfg": 1.0,
+     "img256": "img256/cfg-df-29503001-cfg1_0.webp",
+     "negra": false,
+     "sim_train": 0.8361
+    },
+    {
+     "cfg": 1.5,
+     "img256": "img256/cfg-df-29503001-cfg1_5.webp",
+     "negra": false,
+     "sim_train": 0.8632
+    },
+    {
+     "cfg": 2.5,
+     "img256": "img256/cfg-df-29503001-cfg2_5.webp",
+     "negra": false,
+     "sim_train": 0.7918
+    },
+    {
+     "cfg": 4.0,
+     "img256": "img256/cfg-df-29503001-cfg4_0.webp",
+     "negra": false,
+     "sim_train": 0.8429
+    },
+    {
+     "cfg": 7.5,
+     "img256": "img256/cfg-df-29503001-cfg7_5.webp",
+     "negra": false,
+     "sim_train": 0.8056
+    },
+    {
+     "cfg": 12.0,
+     "img256": "img256/cfg-df-29503001-cfg12_0.webp",
+     "negra": false,
+     "sim_train": 0.7949
+    }
+   ]
+  },
+  {
+   "dx": "mel",
+   "localization": "back",
+   "region": "trunk",
+   "age": 60,
+   "sex": "female",
+   "prompt": "dermoscopic image of a melanoma on the back of a 60-year-old woman",
+   "seed": 29504000,
+   "frames": [
+    {
+     "cfg": 1.0,
+     "img256": "img256/cfg-mel-29504000-cfg1_0.webp",
+     "negra": false,
+     "sim_train": 0.781
+    },
+    {
+     "cfg": 1.5,
+     "img256": "img256/cfg-mel-29504000-cfg1_5.webp",
+     "negra": false,
+     "sim_train": 0.7932
+    },
+    {
+     "cfg": 2.5,
+     "img256": "img256/cfg-mel-29504000-cfg2_5.webp",
+     "negra": false,
+     "sim_train": 0.8639
+    },
+    {
+     "cfg": 4.0,
+     "img256": "img256/cfg-mel-29504000-cfg4_0.webp",
+     "negra": false,
+     "sim_train": 0.8875
+    },
+    {
+     "cfg": 7.5,
+     "img256": "img256/cfg-mel-29504000-cfg7_5.webp",
+     "negra": false,
+     "sim_train": 0.8873
+    },
+    {
+     "cfg": 12.0,
+     "img256": "img256/cfg-mel-29504000-cfg12_0.webp",
+     "negra": false,
+     "sim_train": 0.8317
+    }
+   ]
+  },
+  {
+   "dx": "mel",
+   "localization": "back",
+   "region": "trunk",
+   "age": 45,
+   "sex": "male",
+   "prompt": "dermoscopic image of a melanoma on the back of a 45-year-old man",
+   "seed": 29504001,
+   "frames": [
+    {
+     "cfg": 1.0,
+     "img256": "img256/cfg-mel-29504001-cfg1_0.webp",
+     "negra": false,
+     "sim_train": 0.7975
+    },
+    {
+     "cfg": 1.5,
+     "img256": "img256/cfg-mel-29504001-cfg1_5.webp",
+     "negra": false,
+     "sim_train": 0.7687
+    },
+    {
+     "cfg": 2.5,
+     "img256": "img256/cfg-mel-29504001-cfg2_5.webp",
+     "negra": false,
+     "sim_train": 0.7465
+    },
+    {
+     "cfg": 4.0,
+     "img256": "img256/cfg-mel-29504001-cfg4_0.webp",
+     "negra": false,
+     "sim_train": 0.7217
+    },
+    {
+     "cfg": 7.5,
+     "img256": "img256/cfg-mel-29504001-cfg7_5.webp",
+     "negra": false,
+     "sim_train": 0.7279
+    },
+    {
+     "cfg": 12.0,
+     "img256": "img256/cfg-mel-29504001-cfg12_0.webp",
+     "negra": false,
+     "sim_train": 0.6659
+    }
+   ]
+  },
+  {
+   "dx": "nv",
+   "localization": "back",
+   "region": "trunk",
+   "age": 35,
+   "sex": "female",
+   "prompt": "dermoscopic image of a melanocytic nevus on the back of a 35-year-old woman",
+   "seed": 29505000,
+   "frames": [
+    {
+     "cfg": 1.0,
+     "img256": "img256/cfg-nv-29505000-cfg1_0.webp",
+     "negra": false,
+     "sim_train": 0.8207
+    },
+    {
+     "cfg": 1.5,
+     "img256": "img256/cfg-nv-29505000-cfg1_5.webp",
+     "negra": false,
+     "sim_train": 0.8294
+    },
+    {
+     "cfg": 2.5,
+     "img256": "img256/cfg-nv-29505000-cfg2_5.webp",
+     "negra": false,
+     "sim_train": 0.831
+    },
+    {
+     "cfg": 4.0,
+     "img256": "img256/cfg-nv-29505000-cfg4_0.webp",
+     "negra": false,
+     "sim_train": 0.8361
+    },
+    {
+     "cfg": 7.5,
+     "img256": "img256/cfg-nv-29505000-cfg7_5.webp",
+     "negra": false,
+     "sim_train": 0.7601
+    },
+    {
+     "cfg": 12.0,
+     "img256": "img256/cfg-nv-29505000-cfg12_0.webp",
+     "negra": false,
+     "sim_train": 0.6606
+    }
+   ]
+  },
+  {
+   "dx": "nv",
+   "localization": "back",
+   "region": "trunk",
+   "age": 65,
+   "sex": "male",
+   "prompt": "dermoscopic image of a melanocytic nevus on the back of a 65-year-old man",
+   "seed": 29505001,
+   "frames": [
+    {
+     "cfg": 1.0,
+     "img256": "img256/cfg-nv-29505001-cfg1_0.webp",
+     "negra": false,
+     "sim_train": 0.8064
+    },
+    {
+     "cfg": 1.5,
+     "img256": "img256/cfg-nv-29505001-cfg1_5.webp",
+     "negra": false,
+     "sim_train": 0.8265
+    },
+    {
+     "cfg": 2.5,
+     "img256": "img256/cfg-nv-29505001-cfg2_5.webp",
+     "negra": false,
+     "sim_train": 0.863
+    },
+    {
+     "cfg": 4.0,
+     "img256": "img256/cfg-nv-29505001-cfg4_0.webp",
+     "negra": false,
+     "sim_train": 0.8441
+    },
+    {
+     "cfg": 7.5,
+     "img256": "img256/cfg-nv-29505001-cfg7_5.webp",
+     "negra": false,
+     "sim_train": 0.8108
+    },
+    {
+     "cfg": 12.0,
+     "img256": "img256/cfg-nv-29505001-cfg12_0.webp",
+     "negra": false,
+     "sim_train": 0.8228
+    }
+   ]
+  },
+  {
+   "dx": "vasc",
+   "localization": "trunk",
+   "region": "trunk",
+   "age": 50,
+   "sex": "male",
+   "prompt": "dermoscopic image of a vascular lesion on the trunk of a 50-year-old man",
+   "seed": 29506000,
+   "frames": [
+    {
+     "cfg": 1.0,
+     "img256": "img256/cfg-vasc-29506000-cfg1_0.webp",
+     "negra": false,
+     "sim_train": 0.7024
+    },
+    {
+     "cfg": 1.5,
+     "img256": "img256/cfg-vasc-29506000-cfg1_5.webp",
+     "negra": false,
+     "sim_train": 0.7398
+    },
+    {
+     "cfg": 2.5,
+     "img256": "img256/cfg-vasc-29506000-cfg2_5.webp",
+     "negra": false,
+     "sim_train": 0.7557
+    },
+    {
+     "cfg": 4.0,
+     "img256": "img256/cfg-vasc-29506000-cfg4_0.webp",
+     "negra": false,
+     "sim_train": 0.7594
+    },
+    {
+     "cfg": 7.5,
+     "img256": "img256/cfg-vasc-29506000-cfg7_5.webp",
+     "negra": false,
+     "sim_train": 0.7446
+    },
+    {
+     "cfg": 12.0,
+     "img256": "img256/cfg-vasc-29506000-cfg12_0.webp",
+     "negra": false,
+     "sim_train": 0.5898
+    }
+   ]
+  },
+  {
+   "dx": "vasc",
+   "localization": "trunk",
+   "region": "trunk",
+   "age": 10,
+   "sex": "male",
+   "prompt": "dermoscopic image of a vascular lesion on the trunk of a 10-year-old boy",
+   "seed": 29506001,
+   "frames": [
+    {
+     "cfg": 1.0,
+     "img256": "img256/cfg-vasc-29506001-cfg1_0.webp",
+     "negra": false,
+     "sim_train": 0.8319
+    },
+    {
+     "cfg": 1.5,
+     "img256": "img256/cfg-vasc-29506001-cfg1_5.webp",
+     "negra": false,
+     "sim_train": 0.6959
+    },
+    {
+     "cfg": 2.5,
+     "img256": "img256/cfg-vasc-29506001-cfg2_5.webp",
+     "negra": false,
+     "sim_train": 0.5348
+    },
+    {
+     "cfg": 4.0,
+     "img256": "img256/cfg-vasc-29506001-cfg4_0.webp",
+     "negra": false,
+     "sim_train": 0.3396
+    },
+    {
+     "cfg": 7.5,
+     "img256": "img256/cfg-vasc-29506001-cfg7_5.webp",
+     "negra": false,
+     "sim_train": 0.2546
+    },
+    {
+     "cfg": 12.0,
+     "img256": "img256/cfg-vasc-29506001-cfg12_0.webp",
+     "negra": false,
+     "sim_train": 0.3825
+    }
+   ]
+  }
+ ],
+ "nota": {
+  "es": "Mismo prompt y misma semilla; solo cambia la CFG.",
+  "en": "Same prompt and seed; only the CFG changes."
+ },
+ "creado": "2026-12-29 08:44:13",
+ "web_version": "2026-12-29"
+}
