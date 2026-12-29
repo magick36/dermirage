@@ -1,0 +1,32 @@
+# Dependencias y resultados de la construcción
+node_modules/
+dist/
+*.tsbuildinfo
+*.local
+*.log
+
+# El paquete de ejemplo se genera con «npm run datos:ejemplo» y nunca se publica
+public/data-ejemplo/
+
+# Capturas de cada paso
+capturas/
+.playwright-mcp/
+
+# Documentos de trabajo y herramientas: solo en el portátil y en la copia privada
+docs/
+CLAUDE.md
+PRODUCT.md
+DESIGN.md
+Ejemplo.html
+.mcp.json
+.claude/
+.agents/
+.codex/
+.impeccable/
+.git-interno/
+
+# Editor y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

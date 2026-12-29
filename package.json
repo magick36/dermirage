@@ -1,0 +1,37 @@
+{
+  "name": "web-tfg",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Web educativa de un TFG sobre imágenes dermatoscópicas sintéticas",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "tipos": "tsc -b",
+    "lint": "oxlint",
+    "test": "vitest run",
+    "datos:ejemplo": "tsx scripts/datos-ejemplo.ts",
+    "datos:validar": "tsx scripts/datos-validar.ts",
+    "silueta:generar": "tsx scripts/silueta/generar.ts"
+  },
+  "dependencies": {
+    "framer-motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "oxlint": "^1.100.0",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

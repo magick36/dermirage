@@ -1,0 +1,87 @@
+{
+  "sitio": {
+    "titulo": "{nombre} · Lesiones de piel dibujadas por una IA",
+    "descripcion": "Web educativa de un TFG: imágenes de dermatoscopia generadas por una IA junto a las reales, y en qué zonas del cuerpo falla más un clasificador.",
+    "saltar": "Saltar al contenido",
+    "idioma": "Idioma",
+    "enCurso": "TFG en curso · resultados pendientes de la evaluación del tribunal"
+  },
+  "portada": {
+    "titular": "Una IA dibuja lesiones de piel. Otra aprende a reconocerlas, y no siempre acierta.",
+    "entrada": "Aquí están las imágenes que generó el modelo de este TFG junto a las reales, y las zonas del cuerpo donde más falla el clasificador.",
+    "verNevus": "Dónde falla con los lunares"
+  },
+  "silueta": {
+    "nombre": "Cuerpo humano de frente, dividido en zonas",
+    "pistaRaton": "Pasa el ratón por el cuerpo",
+    "pistaTacto": "Toca una zona del cuerpo",
+    "acierto": "Lunares (nevus) que reconoce",
+    "llenos": "Los que reconoce",
+    "vacios": "Los que se le escapan",
+    "pocos": "muy pocos casos para medir",
+    "casos": "n\u00a0=\u00a0{n}",
+    "fuente": "{split}, {modelo}, brazo {brazo}: entrenado solo con imágenes reales."
+  },
+  "split": {
+    "test": "Test final",
+    "val": "Validación"
+  },
+  "zona": {
+    "face": "Cara",
+    "scalp": "Cuero cabelludo",
+    "ear": "Oreja",
+    "neck": "Cuello",
+    "back": "Espalda",
+    "chest": "Pecho",
+    "abdomen": "Abdomen",
+    "trunk": "Tronco",
+    "upper extremity": "Brazo",
+    "lower extremity": "Pierna",
+    "hand": "Mano",
+    "foot": "Pie",
+    "acral": "Palmas y plantas",
+    "genital": "Zona genital"
+  },
+  "region": {
+    "head": "Cabeza y cuello",
+    "trunk": "Tronco",
+    "extremities": "Brazos y piernas",
+    "acral": "Manos y pies"
+  },
+  "lesion": {
+    "akiec": "Queratosis actínica y enfermedad de Bowen",
+    "bcc": "Carcinoma basocelular",
+    "bkl": "Queratosis benigna",
+    "df": "Dermatofibroma",
+    "mel": "Melanoma",
+    "nv": "Nevus melanocítico (lunar)",
+    "vasc": "Lesión vascular"
+  },
+  "imagen": {
+    "sintetica": "SYNTHETIC",
+    "real": "REAL",
+    "altSintetica": "Imagen sintética, generada por una IA: {lesion}. Zona pedida en el prompt: {zona}.",
+    "altReal": "Foto real de dermatoscopia: {lesion}. Zona: {zona}."
+  },
+  "datos": {
+    "ejemplo": "Datos de EJEMPLO: ni las imágenes ni los números son reales.",
+    "cargando": "Cargando imágenes…",
+    "sinDatos": "Las imágenes están en camino. Vuelve pronto.",
+    "error": "No se han podido cargar las imágenes. Comprueba la conexión y recarga la página.",
+    "reintentar": "Volver a intentarlo"
+  },
+  "pie": {
+    "aviso": "Esto no es consejo médico. Si te preocupa un lunar o una mancha, consulta a un dermatólogo.",
+    "queEs": "Web educativa del TFG de {autor}, Ingeniería Informática, Universitat de Barcelona.",
+    "licencias": "Licencias",
+    "enlaces": "El trabajo",
+    "memoria": "Memoria",
+    "presentacion": "Presentación",
+    "codigo": "Código",
+    "privacidad": "Sin cookies, sin analítica y sin llamadas a otros servidores."
+  },
+  "paquete": {
+    "LoRA del TFG": "LoRA del TFG",
+    "solo uso no comercial (entrenada con HAM10000)": "solo uso no comercial (entrenada con HAM10000)"
+  }
+}
