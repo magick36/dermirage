@@ -54,7 +54,8 @@
     "verLesion": "Ver {lesion}: {n} imágenes",
     "mas": "Ver {n} más",
     "fallidos": "No se han podido cargar todas las imágenes.",
-    "nombre": "Imágenes encontradas"
+    "nombre": "Imágenes encontradas",
+    "raras": "Las raras también están: si el generador falla, se ve."
   },
   "placa": {
     "nombre": "Imagen ampliada",
@@ -83,6 +84,24 @@
     "referencia": "Referencia en HAM10000",
     "tamano": "{lado} × {lado} píxeles, el tamaño con el que trabaja el modelo.",
     "licencia": "Licencia"
+  },
+  "puertas": {
+    "que": "Filtros automáticos que pasó",
+    "negra": "no es una imagen en negro",
+    "memorizada_8_orientaciones": "no es una copia de una foto de entrenamiento",
+    "no_parece_la_clase": "parece la lesión pedida, según un evaluador automático"
+  },
+  "pasos": {
+    "titulo": "De ruido a lesión",
+    "frase": "Al principio solo hay ruido; la lesión aparece en los últimos pasos.",
+    "paso": "Paso {i} de {n}",
+    "deslizador": "Paso de la generación",
+    "reproducir": "Reproducir",
+    "pausar": "Pausar",
+    "otros": "Otros ejemplos",
+    "otro": "Otro ejemplo",
+    "alt": "Imagen sintética en el paso {i} de {n} de su generación: {lesion}.",
+    "nota": "Cada imagen sale de su propio prompt y su propia semilla. Se enseñan {vistos} de los {n} pasos; el último es la imagen terminada. Generador del TFG con {muestreador} y CFG {cfg}."
   },
   "silueta": {
     "frente": "Cuerpo humano de frente, dividido en zonas",
@@ -247,6 +266,9 @@
   },
   "paquete": {
     "LoRA del TFG": "LoRA del TFG",
-    "solo uso no comercial (entrenada con HAM10000)": "solo uso no comercial (entrenada con HAM10000)"
+    "solo uso no comercial (entrenada con HAM10000)": "solo uso no comercial (entrenada con HAM10000)",
+    "CC BY-NC 4.0 (solo uso no comercial)": "CC BY-NC 4.0 (solo uso no comercial)",
+    "CreativeML OpenRAIL-M (con sus restricciones de uso)": "CreativeML OpenRAIL-M (con sus restricciones de uso)",
+    "LoRA del TFG (abl3_largo15k, paso 15.000)": "LoRA del TFG (abl3_largo15k, paso 15.000)"
   }
 }

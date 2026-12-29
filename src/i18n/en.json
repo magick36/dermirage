@@ -54,7 +54,8 @@
     "verLesion": "See {lesion}: {n} images",
     "mas": "See {n} more",
     "fallidos": "Some images could not be loaded.",
-    "nombre": "Images found"
+    "nombre": "Images found",
+    "raras": "The odd ones are here too: when the generator fails, you see it."
   },
   "placa": {
     "nombre": "Enlarged image",
@@ -83,6 +84,24 @@
     "referencia": "Reference in HAM10000",
     "tamano": "{lado} × {lado} pixels, the size the model works at.",
     "licencia": "Licence"
+  },
+  "puertas": {
+    "que": "Automatic filters it passed",
+    "negra": "it is not a black image",
+    "memorizada_8_orientaciones": "it is not a copy of a training photo",
+    "no_parece_la_clase": "it looks like the requested lesion, according to an automatic evaluator"
+  },
+  "pasos": {
+    "titulo": "From noise to lesion",
+    "frase": "At first there is only noise; the lesion appears in the last steps.",
+    "paso": "Step {i} of {n}",
+    "deslizador": "Generation step",
+    "reproducir": "Play",
+    "pausar": "Pause",
+    "otros": "Other examples",
+    "otro": "Another example",
+    "alt": "Synthetic image at step {i} of {n} of its generation: {lesion}.",
+    "nota": "Each image comes from its own prompt and its own seed. {vistos} of the {n} steps are shown; the last one is the finished image. Thesis generator with {muestreador} and CFG {cfg}."
   },
   "silueta": {
     "frente": "Human body seen from the front, divided into areas",
@@ -247,6 +266,9 @@
   },
   "paquete": {
     "LoRA del TFG": "This thesis's LoRA",
-    "solo uso no comercial (entrenada con HAM10000)": "non-commercial use only (trained on HAM10000)"
+    "solo uso no comercial (entrenada con HAM10000)": "non-commercial use only (trained on HAM10000)",
+    "CC BY-NC 4.0 (solo uso no comercial)": "CC BY-NC 4.0 (non-commercial use only)",
+    "CreativeML OpenRAIL-M (con sus restricciones de uso)": "CreativeML OpenRAIL-M (with its use restrictions)",
+    "LoRA del TFG (abl3_largo15k, paso 15.000)": "Thesis LoRA (abl3_largo15k, step 15,000)"
   }
 }

@@ -49,6 +49,20 @@ describe('Paquete', () => {
     expect(await p.opcional('cfg')).toBeNull() // no está en el catálogo
     expect(await p.opcional('silueta')).toBeNull() // está en el catálogo, pero no existe
   })
+  it('completa las rutas de las series y no enseña un ejemplo memorizado', async () => {
+    const paso = (sim_train: number) => ({ dx: 'nv', sim_train, frames: [{ paso: 1, img256: 'img256/p1.webp' }] })
+    const cfg = (...sims: number[]) => ({ dx: 'mel', frames: sims.map((sim_train, i) => ({ cfg: i, img256: `img256/c${i}.webp`, sim_train })) })
+    const p = new Paquete('/repo/data/', servidor({
+      'catalogo.json': { ...catalogo, series: [{ id: 'pasos', ruta: 'series/pasos/serie.json' }, { id: 'cfg', ruta: 'series/cfg/serie.json' }] },
+      'series/pasos/serie.json': { id: 'pasos', grupos: [paso(0.8), paso(0.97)] },
+      'series/cfg/serie.json': { id: 'cfg', grupos: [cfg(0.8, 0.96), cfg(0.7, 0.9)] },
+    }))
+    const pasos = await p.opcional('pasos')
+    expect(pasos!.grupos.map((g) => g.frames[0]!.img256)).toEqual(['/repo/data/series/pasos/img256/p1.webp'])
+    const deCfg = await p.opcional('cfg')
+    expect(deCfg!.grupos).toHaveLength(1)
+    expect(deCfg!.grupos[0]!.frames[1]!.img256).toBe('/repo/data/series/cfg/img256/c1.webp')
+  })
   it('después de un fallo vuelve a intentarlo', async () => {
     const datos: Record<string, unknown> = {}
     const p = new Paquete('/repo/data/', servidor(datos))

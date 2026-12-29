@@ -83,12 +83,24 @@ export class Paquete {
   async opcional<K extends Opcional>(que: K): Promise<Opcionales[K] | null> {
     try {
       const ruta = rutaDe(await this.catalogo(), que)
-      return ruta ? await this.json<Opcionales[K]>(ruta) : null
+      if (!ruta) return null
+      const dato = await this.json<Opcionales[K]>(ruta)
+      return que === 'pasos' || que === 'cfg' ? (completa(dato as Serie, this.raiz + carpeta(ruta)) as Opcionales[K]) : dato
     } catch (e) {
       if (import.meta.env.DEV) console.warn(`Datos opcionales «${que}»:`, e)
       return null
     }
   }
+}
+
+type Serie = SeriePasos | SerieCfg
+
+/** Los fotogramas traen la ruta desde la carpeta de su serie. Si uno está memorizado, su ejemplo no sale. */
+function completa(serie: Serie, aqui: string) {
+  const grupos = serie.grupos
+    .filter((g) => esLesion(g.dx) && ('sim_train' in g ? puedeVerse(g) : g.frames.every(puedeVerse)))
+    .map((g) => ({ ...g, frames: g.frames.map((f) => ({ ...f, img256: aqui + f.img256 })) }))
+  return { ...serie, grupos }
 }
 
 /** Segunda barrera, por si algo se cuela en el paquete: una sintética memorizada no se enseña. */

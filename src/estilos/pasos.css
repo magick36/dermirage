@@ -1,0 +1,147 @@
+/* De ruido a lesión: una banda de borde a borde que al principio es un solo ruido. */
+.pasos {
+  padding: 6rem 0;
+}
+.pasos-cabeza,
+.pasos-mandos,
+.pasos-nota {
+  padding-inline: var(--margen);
+}
+.pasos-cabeza {
+  display: grid;
+  gap: 1rem;
+}
+.pasos-cabeza p {
+  max-width: 34rem;
+}
+.pasos-tira {
+  margin-top: 2rem;
+  padding-inline: var(--margen);
+}
+.pasos-tira .miniatura img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.16s linear;
+}
+.pasos-tira .miniatura img[data-visto] {
+  opacity: 1;
+}
+.pasos-lesion {
+  display: none;
+}
+.pasos-mandos {
+  display: grid;
+  grid-template: 'paso elige' 'barra barra' 'boton otros' / 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.pasos-boton {
+  grid-area: boton;
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: 0.25rem 1rem;
+  white-space: nowrap;
+}
+.pasos-otros {
+  grid-area: otros;
+  justify-self: end;
+}
+.pasos-elige {
+  grid-area: elige;
+}
+.pasos-paso {
+  grid-area: paso;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.pasos-nota {
+  max-width: calc(44rem + 2 * var(--margen));
+  margin-top: 1rem;
+}
+
+/* El deslizador: la línea ya recorrida, en tinta; el tirador, un botón redondo. */
+.pasos-barra {
+  grid-area: barra;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: grab;
+}
+.pasos-barra:active {
+  cursor: grabbing;
+}
+.pasos-barra::-webkit-slider-runnable-track {
+  height: 0.25rem;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--accion) calc(var(--parte) * 100%), color-mix(in srgb, var(--accion) 28%, transparent) 0);
+}
+.pasos-barra::-moz-range-track {
+  height: 0.25rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accion) 28%, transparent);
+}
+.pasos-barra::-moz-range-progress {
+  height: 0.25rem;
+  border-radius: 999px;
+  background: var(--accion);
+}
+.pasos-barra::-webkit-slider-thumb {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: -0.75rem;
+  border: 1.5px solid var(--accion);
+  border-radius: 999px;
+  appearance: none;
+  background: var(--superficie);
+}
+.pasos-barra::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1.5px solid var(--accion);
+  border-radius: 999px;
+  background: var(--superficie);
+}
+.pasos-barra:focus-visible {
+  outline: none;
+}
+.pasos-barra:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+.pasos-barra:focus-visible::-moz-range-thumb {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+
+@media (min-width: 48rem) {
+  .pasos-tira {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    padding: 0;
+  }
+  .pasos-lesion {
+    display: block;
+    padding: 0.5rem 0.5rem 0;
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+  .pasos-mandos {
+    grid-template: 'boton paso barra otros' / auto 7.5rem 1fr auto;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+}
+@media (min-width: 64rem) {
+  .pasos {
+    padding: 9rem 0;
+  }
+  .pasos-cabeza {
+    grid-template-columns: 5fr 8fr;
+    align-items: baseline;
+  }
+}
