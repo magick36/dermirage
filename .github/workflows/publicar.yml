@@ -1,0 +1,70 @@
+# Cada vez que se sube algo a main, se comprueba todo (estilo, pruebas, datos y construcción).
+# Publicar es aparte y a mano: en GitHub, Actions → «Web» → «Run workflow».
+name: Web
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      con_datos: ${{ steps.datos.outputs.hay }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - name: Datos
+        id: datos
+        run: |
+          if [ -f public/data/catalogo.json ]; then
+            npm run datos:validar
+            echo "hay=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Todavía no hay datos en public/data/: se comprueba, pero no se publica."
+          fi
+      - name: Dirección de la web
+        id: paginas
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/configure-pages@v6
+      - name: Construcción
+        run: npm run build
+        env:
+          BASE_PATH: ${{ steps.paginas.outputs.base_path }}
+      - name: El paquete de ejemplo no se publica nunca
+        run: test ! -e dist/data-ejemplo
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name == 'workflow_dispatch' && steps.datos.outputs.hay == 'true'
+        with:
+          path: dist
+
+  publicar:
+    needs: comprobar
+    if: github.event_name == 'workflow_dispatch' && needs.comprobar.outputs.con_datos == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v5
