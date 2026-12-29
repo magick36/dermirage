@@ -1,0 +1,11 @@
+melanomas,arquitectura,brazo,clave,comparacion,dif,ic95,veredicto,ic99,veredicto_ic99,semiancho,n,brazo_%,A_%,estado
+todo el cuerpo,ViT-B/16,B,vit_B,B − A,-1.2,"[-5.2, 2.4]",sin diferencia demostrable,"[-6.5, 4.0]",sin diferencia demostrable,3.8,165,21.2,22.4,OK
+todo el cuerpo,ViT-B/16,C1,vit_C1,C1 − A,1.0,"[-3.9, 6.0]",sin diferencia demostrable,"[-5.2, 7.1]",sin diferencia demostrable,5.0,165,23.4,22.4,AVISO
+todo el cuerpo,ResNet-50,B,resnet_B,B − A,-1.5,"[-6.1, 2.6]",sin diferencia demostrable,"[-7.7, 4.3]",sin diferencia demostrable,4.3,165,24.2,25.7,OK
+todo el cuerpo,ResNet-50,C1,resnet_C1,C1 − A,0.2,"[-6.8, 7.3]",sin diferencia demostrable,"[-9.3, 8.8]",sin diferencia demostrable,7.0,165,25.9,25.7,OK
+todo el cuerpo,ViT-B/16,D,v10b_D,D − A,-0.8,"[-4.6, 3.2]",sin diferencia demostrable,"[-6.0, 4.8]",sin diferencia demostrable,3.9,165,21.6,22.4,OK
+todo el cuerpo,ViT-B/16,control,v10b_control,control − A,1.8,"[-2.2, 5.7]",sin diferencia demostrable,"[-3.7, 7.0]",sin diferencia demostrable,4.0,165,24.2,22.4,AVISO
+todo el cuerpo,ViT-B/16,D5,v10d_D5,D5 − A,1.7,"[-3.6, 8.0]",sin diferencia demostrable,"[-4.8, 10.0]",sin diferencia demostrable,5.8,165,24.1,22.4,AVISO
+todo el cuerpo,ViT-B/16,control5,v10d_control5,control5 − A,1.6,"[-3.2, 6.1]",sin diferencia demostrable,"[-4.5, 8.0]",sin diferencia demostrable,4.6,165,24.0,22.4,AVISO
+cabeza,ViT-B/16,D,v10b_D,D − A,3.8,"[-2.7, 14.3]",sin diferencia demostrable,"[-5.2, 20.0]",sin diferencia demostrable,8.5,26,8.5,4.6,AVISO
+cabeza,ViT-B/16,control,v10b_control,control − A,4.6,"[-1.7, 16.0]",sin diferencia demostrable,"[-3.5, 20.0]",sin diferencia demostrable,8.9,26,9.2,4.6,AVISO

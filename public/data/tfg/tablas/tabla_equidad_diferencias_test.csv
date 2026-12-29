@@ -1,0 +1,11 @@
+arquitectura,comparacion,dif,ic95,veredicto,ic99,veredicto_ic99,semiancho
+ViT-B/16,C1 − B,0.4,"[-1.7, 2.5]",sin diferencia demostrable,"[-2.4, 3.2]",sin diferencia demostrable,2.1
+ViT-B/16,C1 − A,-0.1,"[-2.4, 2.0]",sin diferencia demostrable,"[-3.4, 2.8]",sin diferencia demostrable,2.2
+ResNet-50,C1 − B,0.5,"[-1.9, 3.2]",sin diferencia demostrable,"[-2.6, 4.1]",sin diferencia demostrable,2.6
+ResNet-50,C1 − A,0.1,"[-2.4, 3.3]",sin diferencia demostrable,"[-3.2, 4.1]",sin diferencia demostrable,2.9
+ViT-B/16,D − control,-0.7,"[-2.1, 0.9]",sin diferencia demostrable,"[-2.9, 1.6]",sin diferencia demostrable,1.5
+ViT-B/16,D − A,-1.0,"[-2.8, 0.7]",sin diferencia demostrable,"[-3.5, 1.5]",sin diferencia demostrable,1.7
+ViT-B/16,D5 − control5,-0.3,"[-2.5, 1.8]",sin diferencia demostrable,"[-3.2, 2.8]",sin diferencia demostrable,2.1
+ViT-B/16,D5 − A,-0.7,"[-2.8, 1.2]",sin diferencia demostrable,"[-3.7, 1.8]",sin diferencia demostrable,2.0
+ViT-B/16,control − A,-0.3,"[-2.0, 1.2]",sin diferencia demostrable,"[-2.6, 1.8]",sin diferencia demostrable,1.6
+ViT-B/16,control5 − A,-0.4,"[-2.6, 1.7]",sin diferencia demostrable,"[-3.6, 2.3]",sin diferencia demostrable,2.1

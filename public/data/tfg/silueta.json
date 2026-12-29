@@ -1,0 +1,3464 @@
+{
+ "fuente": {
+  "test": "results/test/tablas/tabla_niveles_los_10_brazos_test.csv (test final, 28-12-2026, plan 3a88c544740d)",
+  "val": "results/test/ensayo_validacion/tabla_niveles_los_10_brazos_val.csv (mismo codigo, en validacion)"
+ },
+ "nota": {
+  "es": "Recall One-vs-Rest dentro del grupo; media de 5 semillas; IC95 por bootstrap de lesiones y semillas. Brecha = recall de la misma lesión en el resto − recall en el grupo (positiva = peor en el grupo). Con menos de 5 imágenes no se da ningún número.",
+  "en": "One-vs-Rest recall within the group; mean of 5 seeds; 95% CI by bootstrap over lesions and seeds. Gap = recall of the same lesion elsewhere − recall in the group (positive = worse in the group). No number is given with fewer than 5 images."
+ },
+ "filas": [
+  {
+   "split": "test",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "cabeza",
+   "dx": "akiec",
+   "region": "head",
+   "sexo": null,
+   "n": 13,
+   "n_train": 110,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 73.8,
+   "recall_ic95": [
+    52.6,
+    92.5
+   ],
+   "precision": 53.8,
+   "precision_ic95": [
+    28.0,
+    78.4
+   ],
+   "f1": 61.9,
+   "f1_ic95": [
+    38.0,
+    78.7
+   ],
+   "recall_resto": 65.3,
+   "brecha": -8.6,
+   "brecha_ic95": [
+    -34.8,
+    16.3
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "cabeza",
+   "dx": "bcc",
+   "region": "head",
+   "sexo": null,
+   "n": 18,
+   "n_train": 99,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 73.3,
+   "recall_ic95": [
+    53.3,
+    89.3
+   ],
+   "precision": 76.9,
+   "precision_ic95": [
+    52.8,
+    94.9
+   ],
+   "f1": 75.0,
+   "f1_ic95": [
+    55.2,
+    87.7
+   ],
+   "recall_resto": 71.7,
+   "brecha": -1.7,
+   "brecha_ic95": [
+    -22.9,
+    22.1
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "cabeza",
+   "dx": "bkl",
+   "region": "head",
+   "sexo": null,
+   "n": 47,
+   "n_train": 297,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 76.2,
+   "recall_ic95": [
+    62.5,
+    88.0
+   ],
+   "precision": 70.8,
+   "precision_ic95": [
+    54.9,
+    83.9
+   ],
+   "f1": 73.4,
+   "f1_ic95": [
+    60.6,
+    82.8
+   ],
+   "recall_resto": 69.8,
+   "brecha": -6.3,
+   "brecha_ic95": [
+    -22.1,
+    10.7
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "cabeza",
+   "dx": "df",
+   "region": "head",
+   "sexo": null,
+   "n": 0,
+   "n_train": 0,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "test",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "cabeza",
+   "dx": "mel",
+   "region": "head",
+   "sexo": null,
+   "n": 26,
+   "n_train": 112,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 56.9,
+   "recall_ic95": [
+    40.5,
+    73.3
+   ],
+   "precision": 71.8,
+   "precision_ic95": [
+    52.3,
+    88.4
+   ],
+   "f1": 63.4,
+   "f1_ic95": [
+    48.0,
+    75.6
+   ],
+   "recall_resto": 64.6,
+   "brecha": 7.7,
+   "brecha_ic95": [
+    -10.7,
+    26.9
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "cabeza",
+   "dx": "nv",
+   "region": "head",
+   "sexo": null,
+   "n": 38,
+   "n_train": 176,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 71.1,
+   "recall_ic95": [
+    51.0,
+    90.9
+   ],
+   "precision": 75.3,
+   "precision_ic95": [
+    59.1,
+    88.6
+   ],
+   "f1": 73.0,
+   "f1_ic95": [
+    57.1,
+    85.5
+   ],
+   "recall_resto": 94.7,
+   "brecha": 23.7,
+   "brecha_ic95": [
+    3.9,
+    44.0
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "cabeza",
+   "dx": "vasc",
+   "region": "head",
+   "sexo": null,
+   "n": 3,
+   "n_train": 8,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "test",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "tronco",
+   "dx": "akiec",
+   "region": "trunk",
+   "sexo": null,
+   "n": 2,
+   "n_train": 34,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "test",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "tronco",
+   "dx": "bcc",
+   "region": "trunk",
+   "sexo": null,
+   "n": 43,
+   "n_train": 176,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 68.4,
+   "recall_ic95": [
+    51.2,
+    84.3
+   ],
+   "precision": 90.5,
+   "precision_ic95": [
+    78.8,
+    97.9
+   ],
+   "f1": 77.7,
+   "f1_ic95": [
+    64.2,
+    88.3
+   ],
+   "recall_resto": 76.6,
+   "brecha": 8.2,
+   "brecha_ic95": [
+    -13.7,
+    29.8
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "tronco",
+   "dx": "bkl",
+   "region": "trunk",
+   "sexo": null,
+   "n": 72,
+   "n_train": 239,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 73.1,
+   "recall_ic95": [
+    60.8,
+    84.0
+   ],
+   "precision": 71.7,
+   "precision_ic95": [
+    59.2,
+    83.0
+   ],
+   "f1": 72.4,
+   "f1_ic95": [
+    62.1,
+    81.1
+   ],
+   "recall_resto": 70.5,
+   "brecha": -2.5,
+   "brecha_ic95": [
+    -17.1,
+    12.6
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "tronco",
+   "dx": "df",
+   "region": "trunk",
+   "sexo": null,
+   "n": 0,
+   "n_train": 6,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "test",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "tronco",
+   "dx": "mel",
+   "region": "trunk",
+   "sexo": null,
+   "n": 90,
+   "n_train": 343,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 68.0,
+   "recall_ic95": [
+    56.6,
+    78.7
+   ],
+   "precision": 76.7,
+   "precision_ic95": [
+    65.4,
+    86.4
+   ],
+   "f1": 71.9,
+   "f1_ic95": [
+    62.4,
+    79.7
+   ],
+   "recall_resto": 57.9,
+   "brecha": -10.1,
+   "brecha_ic95": [
+    -26.6,
+    5.3
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "tronco",
+   "dx": "nv",
+   "region": "trunk",
+   "sexo": null,
+   "n": 525,
+   "n_train": 2643,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 94.7,
+   "recall_ic95": [
+    92.4,
+    96.6
+   ],
+   "precision": 92.2,
+   "precision_ic95": [
+    89.4,
+    94.8
+   ],
+   "f1": 93.4,
+   "f1_ic95": [
+    91.5,
+    95.0
+   ],
+   "recall_resto": 92.9,
+   "brecha": -1.8,
+   "brecha_ic95": [
+    -5.3,
+    1.5
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "tronco",
+   "dx": "vasc",
+   "region": "trunk",
+   "sexo": null,
+   "n": 10,
+   "n_train": 64,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 80.0,
+   "recall_ic95": [
+    50.0,
+    100.0
+   ],
+   "precision": 85.8,
+   "precision_ic95": [
+    62.2,
+    100.0
+   ],
+   "f1": 82.6,
+   "f1_ic95": [
+    58.3,
+    100.0
+   ],
+   "recall_resto": 70.9,
+   "brecha": -9.1,
+   "brecha_ic95": [
+    -60.0,
+    31.5
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "extremidades",
+   "dx": "akiec",
+   "region": "extremities",
+   "sexo": null,
+   "n": 32,
+   "n_train": 74,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 63.7,
+   "recall_ic95": [
+    44.8,
+    79.0
+   ],
+   "precision": 79.0,
+   "precision_ic95": [
+    59.9,
+    91.8
+   ],
+   "f1": 70.5,
+   "f1_ic95": [
+    52.1,
+    81.8
+   ],
+   "recall_resto": 73.7,
+   "brecha": 9.9,
+   "brecha_ic95": [
+    -12.8,
+    34.7
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "extremidades",
+   "dx": "bcc",
+   "region": "extremities",
+   "sexo": null,
+   "n": 17,
+   "n_train": 75,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 80.0,
+   "recall_ic95": [
+    55.3,
+    100.0
+   ],
+   "precision": 64.9,
+   "precision_ic95": [
+    38.9,
+    83.9
+   ],
+   "f1": 71.4,
+   "f1_ic95": [
+    47.2,
+    86.0
+   ],
+   "recall_resto": 69.8,
+   "brecha": -10.2,
+   "brecha_ic95": [
+    -33.5,
+    17.7
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "extremidades",
+   "dx": "bkl",
+   "region": "extremities",
+   "sexo": null,
+   "n": 40,
+   "n_train": 203,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 68.5,
+   "recall_ic95": [
+    51.3,
+    82.5
+   ],
+   "precision": 68.7,
+   "precision_ic95": [
+    50.5,
+    84.3
+   ],
+   "f1": 68.3,
+   "f1_ic95": [
+    52.8,
+    79.6
+   ],
+   "recall_resto": 72.7,
+   "brecha": 4.2,
+   "brecha_ic95": [
+    -12.4,
+    23.9
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "extremidades",
+   "dx": "df",
+   "region": "extremities",
+   "sexo": null,
+   "n": 18,
+   "n_train": 70,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 38.9,
+   "recall_ic95": [
+    18.4,
+    66.7
+   ],
+   "precision": 84.6,
+   "precision_ic95": [
+    59.0,
+    100.0
+   ],
+   "f1": 52.8,
+   "f1_ic95": [
+    28.6,
+    74.9
+   ],
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "test",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "extremidades",
+   "dx": "mel",
+   "region": "extremities",
+   "sexo": null,
+   "n": 46,
+   "n_train": 291,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 62.2,
+   "recall_ic95": [
+    45.7,
+    77.6
+   ],
+   "precision": 54.6,
+   "precision_ic95": [
+    35.9,
+    70.1
+   ],
+   "f1": 58.0,
+   "f1_ic95": [
+    41.4,
+    70.1
+   ],
+   "recall_resto": 63.9,
+   "brecha": 1.7,
+   "brecha_ic95": [
+    -16.2,
+    20.2
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "extremidades",
+   "dx": "nv",
+   "region": "extremities",
+   "sexo": null,
+   "n": 348,
+   "n_train": 1467,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 94.5,
+   "recall_ic95": [
+    91.8,
+    97.0
+   ],
+   "precision": 92.5,
+   "precision_ic95": [
+    89.1,
+    95.4
+   ],
+   "f1": 93.5,
+   "f1_ic95": [
+    91.3,
+    95.4
+   ],
+   "recall_resto": 93.4,
+   "brecha": -1.1,
+   "brecha_ic95": [
+    -4.5,
+    2.5
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "extremidades",
+   "dx": "vasc",
+   "region": "extremities",
+   "sexo": null,
+   "n": 8,
+   "n_train": 23,
+   "mostrable": true,
+   "fiable": false,
+   "recall": 62.5,
+   "recall_ic95": [
+    0.0,
+    93.3
+   ],
+   "precision": 100.0,
+   "precision_ic95": [
+    100.0,
+    100.0
+   ],
+   "f1": 75.4,
+   "f1_ic95": [
+    0.0,
+    96.0
+   ],
+   "recall_resto": 83.1,
+   "brecha": 20.6,
+   "brecha_ic95": [
+    -20.0,
+    90.0
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "acral",
+   "dx": "akiec",
+   "region": "acral",
+   "sexo": null,
+   "n": 4,
+   "n_train": 9,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "test",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "acral",
+   "dx": "bcc",
+   "region": "acral",
+   "sexo": null,
+   "n": 0,
+   "n_train": 6,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "test",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "acral",
+   "dx": "bkl",
+   "region": "acral",
+   "sexo": null,
+   "n": 4,
+   "n_train": 11,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "test",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "acral",
+   "dx": "df",
+   "region": "acral",
+   "sexo": null,
+   "n": 0,
+   "n_train": 2,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "test",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "acral",
+   "dx": "mel",
+   "region": "acral",
+   "sexo": null,
+   "n": 2,
+   "n_train": 25,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "test",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "acral",
+   "dx": "nv",
+   "region": "acral",
+   "sexo": null,
+   "n": 51,
+   "n_train": 239,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 93.7,
+   "recall_ic95": [
+    85.9,
+    99.7
+   ],
+   "precision": 92.6,
+   "precision_ic95": [
+    81.6,
+    100.0
+   ],
+   "f1": 93.2,
+   "f1_ic95": [
+    86.4,
+    98.5
+   ],
+   "recall_resto": 93.8,
+   "brecha": 0.1,
+   "brecha_ic95": [
+    -5.9,
+    7.9
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "acral",
+   "dx": "vasc",
+   "region": "acral",
+   "sexo": null,
+   "n": 0,
+   "n_train": 4,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "test",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "cabeza",
+   "dx": "akiec",
+   "region": "head",
+   "sexo": null,
+   "n": 13,
+   "n_train": 110,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 76.9,
+   "recall_ic95": [
+    47.8,
+    98.2
+   ],
+   "precision": 68.4,
+   "precision_ic95": [
+    39.5,
+    89.4
+   ],
+   "f1": 71.6,
+   "f1_ic95": [
+    46.2,
+    87.2
+   ],
+   "recall_resto": 66.3,
+   "brecha": -10.6,
+   "brecha_ic95": [
+    -40.5,
+    21.3
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "cabeza",
+   "dx": "bcc",
+   "region": "head",
+   "sexo": null,
+   "n": 18,
+   "n_train": 99,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 75.6,
+   "recall_ic95": [
+    56.5,
+    91.7
+   ],
+   "precision": 72.8,
+   "precision_ic95": [
+    47.9,
+    94.0
+   ],
+   "f1": 73.9,
+   "f1_ic95": [
+    54.5,
+    87.3
+   ],
+   "recall_resto": 76.7,
+   "brecha": 1.1,
+   "brecha_ic95": [
+    -20.0,
+    23.7
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "cabeza",
+   "dx": "bkl",
+   "region": "head",
+   "sexo": null,
+   "n": 47,
+   "n_train": 297,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 80.9,
+   "recall_ic95": [
+    67.4,
+    92.5
+   ],
+   "precision": 69.5,
+   "precision_ic95": [
+    51.9,
+    84.4
+   ],
+   "f1": 74.6,
+   "f1_ic95": [
+    61.1,
+    84.5
+   ],
+   "recall_resto": 68.3,
+   "brecha": -12.6,
+   "brecha_ic95": [
+    -27.6,
+    3.6
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "cabeza",
+   "dx": "df",
+   "region": "head",
+   "sexo": null,
+   "n": 0,
+   "n_train": 0,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "test",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "cabeza",
+   "dx": "mel",
+   "region": "head",
+   "sexo": null,
+   "n": 26,
+   "n_train": 112,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 68.5,
+   "recall_ic95": [
+    46.9,
+    87.8
+   ],
+   "precision": 82.9,
+   "precision_ic95": [
+    65.5,
+    95.1
+   ],
+   "f1": 74.7,
+   "f1_ic95": [
+    56.6,
+    86.9
+   ],
+   "recall_resto": 65.0,
+   "brecha": -3.4,
+   "brecha_ic95": [
+    -24.8,
+    19.2
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "cabeza",
+   "dx": "nv",
+   "region": "head",
+   "sexo": null,
+   "n": 38,
+   "n_train": 176,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 71.1,
+   "recall_ic95": [
+    51.3,
+    91.3
+   ],
+   "precision": 87.0,
+   "precision_ic95": [
+    73.7,
+    96.5
+   ],
+   "f1": 78.0,
+   "f1_ic95": [
+    63.3,
+    90.3
+   ],
+   "recall_resto": 95.4,
+   "brecha": 24.4,
+   "brecha_ic95": [
+    4.2,
+    44.1
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "cabeza",
+   "dx": "vasc",
+   "region": "head",
+   "sexo": null,
+   "n": 3,
+   "n_train": 8,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "test",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "tronco",
+   "dx": "akiec",
+   "region": "trunk",
+   "sexo": null,
+   "n": 2,
+   "n_train": 34,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "test",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "tronco",
+   "dx": "bcc",
+   "region": "trunk",
+   "sexo": null,
+   "n": 43,
+   "n_train": 176,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 78.1,
+   "recall_ic95": [
+    61.8,
+    93.6
+   ],
+   "precision": 86.2,
+   "precision_ic95": [
+    72.0,
+    96.3
+   ],
+   "f1": 81.7,
+   "f1_ic95": [
+    69.1,
+    91.6
+   ],
+   "recall_resto": 74.3,
+   "brecha": -3.9,
+   "brecha_ic95": [
+    -25.7,
+    17.5
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "tronco",
+   "dx": "bkl",
+   "region": "trunk",
+   "sexo": null,
+   "n": 72,
+   "n_train": 239,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 71.1,
+   "recall_ic95": [
+    59.0,
+    82.5
+   ],
+   "precision": 75.5,
+   "precision_ic95": [
+    61.7,
+    87.6
+   ],
+   "f1": 73.1,
+   "f1_ic95": [
+    62.7,
+    81.6
+   ],
+   "recall_resto": 72.5,
+   "brecha": 1.4,
+   "brecha_ic95": [
+    -13.0,
+    16.1
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "tronco",
+   "dx": "df",
+   "region": "trunk",
+   "sexo": null,
+   "n": 0,
+   "n_train": 6,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "test",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "tronco",
+   "dx": "mel",
+   "region": "trunk",
+   "sexo": null,
+   "n": 90,
+   "n_train": 343,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 62.9,
+   "recall_ic95": [
+    50.6,
+    74.5
+   ],
+   "precision": 79.1,
+   "precision_ic95": [
+    67.9,
+    88.6
+   ],
+   "f1": 70.0,
+   "f1_ic95": [
+    59.7,
+    78.7
+   ],
+   "recall_resto": 68.8,
+   "brecha": 5.9,
+   "brecha_ic95": [
+    -10.6,
+    22.4
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "tronco",
+   "dx": "nv",
+   "region": "trunk",
+   "sexo": null,
+   "n": 525,
+   "n_train": 2643,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 96.1,
+   "recall_ic95": [
+    94.1,
+    97.9
+   ],
+   "precision": 91.9,
+   "precision_ic95": [
+    89.0,
+    94.5
+   ],
+   "f1": 93.9,
+   "f1_ic95": [
+    92.1,
+    95.6
+   ],
+   "recall_resto": 92.7,
+   "brecha": -3.4,
+   "brecha_ic95": [
+    -6.8,
+    -0.3
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "tronco",
+   "dx": "vasc",
+   "region": "trunk",
+   "sexo": null,
+   "n": 10,
+   "n_train": 64,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 80.0,
+   "recall_ic95": [
+    50.0,
+    100.0
+   ],
+   "precision": 95.6,
+   "precision_ic95": [
+    80.0,
+    100.0
+   ],
+   "f1": 87.0,
+   "f1_ic95": [
+    61.8,
+    100.0
+   ],
+   "recall_resto": 80.0,
+   "brecha": 0.0,
+   "brecha_ic95": [
+    -42.9,
+    40.9
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "extremidades",
+   "dx": "akiec",
+   "region": "extremities",
+   "sexo": null,
+   "n": 32,
+   "n_train": 74,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 63.1,
+   "recall_ic95": [
+    43.6,
+    80.0
+   ],
+   "precision": 79.1,
+   "precision_ic95": [
+    58.0,
+    93.5
+   ],
+   "f1": 70.2,
+   "f1_ic95": [
+    51.4,
+    82.4
+   ],
+   "recall_resto": 78.9,
+   "brecha": 15.8,
+   "brecha_ic95": [
+    -11.6,
+    42.7
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "extremidades",
+   "dx": "bcc",
+   "region": "extremities",
+   "sexo": null,
+   "n": 17,
+   "n_train": 75,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 72.9,
+   "recall_ic95": [
+    43.3,
+    98.0
+   ],
+   "precision": 61.5,
+   "precision_ic95": [
+    32.7,
+    83.4
+   ],
+   "f1": 66.5,
+   "f1_ic95": [
+    39.8,
+    83.2
+   ],
+   "recall_resto": 77.4,
+   "brecha": 4.4,
+   "brecha_ic95": [
+    -24.9,
+    36.9
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "extremidades",
+   "dx": "bkl",
+   "region": "extremities",
+   "sexo": null,
+   "n": 40,
+   "n_train": 203,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 66.5,
+   "recall_ic95": [
+    50.0,
+    79.4
+   ],
+   "precision": 68.8,
+   "precision_ic95": [
+    49.7,
+    84.6
+   ],
+   "f1": 67.5,
+   "f1_ic95": [
+    51.4,
+    78.5
+   ],
+   "recall_resto": 73.7,
+   "brecha": 7.2,
+   "brecha_ic95": [
+    -8.5,
+    25.1
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "extremidades",
+   "dx": "df",
+   "region": "extremities",
+   "sexo": null,
+   "n": 18,
+   "n_train": 70,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 38.9,
+   "recall_ic95": [
+    17.1,
+    69.2
+   ],
+   "precision": 74.7,
+   "precision_ic95": [
+    43.8,
+    100.0
+   ],
+   "f1": 51.0,
+   "f1_ic95": [
+    25.7,
+    74.6
+   ],
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "test",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "extremidades",
+   "dx": "mel",
+   "region": "extremities",
+   "sexo": null,
+   "n": 46,
+   "n_train": 291,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 72.2,
+   "recall_ic95": [
+    57.6,
+    84.9
+   ],
+   "precision": 56.2,
+   "precision_ic95": [
+    38.1,
+    71.4
+   ],
+   "f1": 63.1,
+   "f1_ic95": [
+    46.9,
+    74.5
+   ],
+   "recall_resto": 63.0,
+   "brecha": -9.1,
+   "brecha_ic95": [
+    -25.3,
+    8.6
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "extremidades",
+   "dx": "nv",
+   "region": "extremities",
+   "sexo": null,
+   "n": 348,
+   "n_train": 1467,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 94.1,
+   "recall_ic95": [
+    91.0,
+    96.8
+   ],
+   "precision": 93.8,
+   "precision_ic95": [
+    90.9,
+    96.4
+   ],
+   "f1": 94.0,
+   "f1_ic95": [
+    91.9,
+    95.9
+   ],
+   "recall_resto": 94.7,
+   "brecha": 0.5,
+   "brecha_ic95": [
+    -3.0,
+    4.3
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "extremidades",
+   "dx": "vasc",
+   "region": "extremities",
+   "sexo": null,
+   "n": 8,
+   "n_train": 23,
+   "mostrable": true,
+   "fiable": false,
+   "recall": 72.5,
+   "recall_ic95": [
+    20.0,
+    100.0
+   ],
+   "precision": 93.8,
+   "precision_ic95": [
+    50.0,
+    100.0
+   ],
+   "f1": 81.5,
+   "f1_ic95": [
+    20.0,
+    100.0
+   ],
+   "recall_resto": 84.6,
+   "brecha": 12.1,
+   "brecha_ic95": [
+    -28.6,
+    66.6
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "acral",
+   "dx": "akiec",
+   "region": "acral",
+   "sexo": null,
+   "n": 4,
+   "n_train": 9,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "test",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "acral",
+   "dx": "bcc",
+   "region": "acral",
+   "sexo": null,
+   "n": 0,
+   "n_train": 6,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "test",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "acral",
+   "dx": "bkl",
+   "region": "acral",
+   "sexo": null,
+   "n": 4,
+   "n_train": 11,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "test",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "acral",
+   "dx": "df",
+   "region": "acral",
+   "sexo": null,
+   "n": 0,
+   "n_train": 2,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "test",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "acral",
+   "dx": "mel",
+   "region": "acral",
+   "sexo": null,
+   "n": 2,
+   "n_train": 25,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "test",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "acral",
+   "dx": "nv",
+   "region": "acral",
+   "sexo": null,
+   "n": 51,
+   "n_train": 239,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 95.3,
+   "recall_ic95": [
+    89.6,
+    99.2
+   ],
+   "precision": 92.4,
+   "precision_ic95": [
+    81.1,
+    100.0
+   ],
+   "f1": 93.8,
+   "f1_ic95": [
+    86.9,
+    98.8
+   ],
+   "recall_resto": 94.4,
+   "brecha": -0.9,
+   "brecha_ic95": [
+    -5.5,
+    5.1
+   ]
+  },
+  {
+   "split": "test",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "acral",
+   "dx": "vasc",
+   "region": "acral",
+   "sexo": null,
+   "n": 0,
+   "n_train": 4,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "val",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "cabeza",
+   "dx": "akiec",
+   "region": "head",
+   "sexo": null,
+   "n": 17,
+   "n_train": 110,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 89.4,
+   "recall_ic95": [
+    74.7,
+    100.0
+   ],
+   "precision": 72.7,
+   "precision_ic95": [
+    49.6,
+    90.1
+   ],
+   "f1": 80.1,
+   "f1_ic95": [
+    61.7,
+    91.6
+   ],
+   "recall_resto": 43.8,
+   "brecha": -45.7,
+   "brecha_ic95": [
+    -67.2,
+    -22.4
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "cabeza",
+   "dx": "bcc",
+   "region": "head",
+   "sexo": null,
+   "n": 17,
+   "n_train": 99,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 71.8,
+   "recall_ic95": [
+    45.6,
+    92.3
+   ],
+   "precision": 94.9,
+   "precision_ic95": [
+    81.9,
+    100.0
+   ],
+   "f1": 81.1,
+   "f1_ic95": [
+    59.2,
+    93.7
+   ],
+   "recall_resto": 86.2,
+   "brecha": 14.4,
+   "brecha_ic95": [
+    -7.9,
+    41.4
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "cabeza",
+   "dx": "bkl",
+   "region": "head",
+   "sexo": null,
+   "n": 43,
+   "n_train": 297,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 73.0,
+   "recall_ic95": [
+    62.0,
+    82.7
+   ],
+   "precision": 80.4,
+   "precision_ic95": [
+    64.8,
+    91.1
+   ],
+   "f1": 76.4,
+   "f1_ic95": [
+    65.5,
+    83.5
+   ],
+   "recall_resto": 66.4,
+   "brecha": -6.6,
+   "brecha_ic95": [
+    -20.2,
+    7.7
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "cabeza",
+   "dx": "df",
+   "region": "head",
+   "sexo": null,
+   "n": 0,
+   "n_train": 0,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "val",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "cabeza",
+   "dx": "mel",
+   "region": "head",
+   "sexo": null,
+   "n": 26,
+   "n_train": 112,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 59.2,
+   "recall_ic95": [
+    37.6,
+    81.9
+   ],
+   "precision": 62.2,
+   "precision_ic95": [
+    38.8,
+    80.5
+   ],
+   "f1": 60.6,
+   "f1_ic95": [
+    40.4,
+    75.4
+   ],
+   "recall_resto": 51.8,
+   "brecha": -7.4,
+   "brecha_ic95": [
+    -30.6,
+    17.0
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "cabeza",
+   "dx": "nv",
+   "region": "head",
+   "sexo": null,
+   "n": 42,
+   "n_train": 176,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 83.3,
+   "recall_ic95": [
+    72.0,
+    93.8
+   ],
+   "precision": 75.6,
+   "precision_ic95": [
+    58.5,
+    90.0
+   ],
+   "f1": 79.2,
+   "f1_ic95": [
+    67.4,
+    88.4
+   ],
+   "recall_resto": 95.8,
+   "brecha": 12.5,
+   "brecha_ic95": [
+    1.8,
+    24.0
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "cabeza",
+   "dx": "vasc",
+   "region": "head",
+   "sexo": null,
+   "n": 2,
+   "n_train": 8,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "val",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "tronco",
+   "dx": "akiec",
+   "region": "trunk",
+   "sexo": null,
+   "n": 11,
+   "n_train": 34,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 34.5,
+   "recall_ic95": [
+    15.0,
+    60.0
+   ],
+   "precision": 37.2,
+   "precision_ic95": [
+    12.0,
+    65.5
+   ],
+   "f1": 35.6,
+   "f1_ic95": [
+    13.3,
+    54.6
+   ],
+   "recall_resto": 66.8,
+   "brecha": 32.3,
+   "brecha_ic95": [
+    1.9,
+    57.4
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "tronco",
+   "dx": "bcc",
+   "region": "trunk",
+   "sexo": null,
+   "n": 43,
+   "n_train": 176,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 84.2,
+   "recall_ic95": [
+    70.7,
+    95.0
+   ],
+   "precision": 81.7,
+   "precision_ic95": [
+    68.7,
+    92.3
+   ],
+   "f1": 82.8,
+   "f1_ic95": [
+    72.2,
+    90.9
+   ],
+   "recall_resto": 81.2,
+   "brecha": -2.9,
+   "brecha_ic95": [
+    -21.5,
+    13.9
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "tronco",
+   "dx": "bkl",
+   "region": "trunk",
+   "sexo": null,
+   "n": 79,
+   "n_train": 239,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 70.6,
+   "recall_ic95": [
+    58.1,
+    83.0
+   ],
+   "precision": 89.1,
+   "precision_ic95": [
+    81.0,
+    95.5
+   ],
+   "f1": 78.6,
+   "f1_ic95": [
+    69.5,
+    86.1
+   ],
+   "recall_resto": 65.8,
+   "brecha": -4.8,
+   "brecha_ic95": [
+    -20.4,
+    10.0
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "tronco",
+   "dx": "df",
+   "region": "trunk",
+   "sexo": null,
+   "n": 0,
+   "n_train": 6,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "val",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "tronco",
+   "dx": "mel",
+   "region": "trunk",
+   "sexo": null,
+   "n": 72,
+   "n_train": 343,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 54.2,
+   "recall_ic95": [
+    40.6,
+    68.1
+   ],
+   "precision": 61.5,
+   "precision_ic95": [
+    46.3,
+    75.1
+   ],
+   "f1": 57.5,
+   "f1_ic95": [
+    45.3,
+    68.2
+   ],
+   "recall_resto": 52.1,
+   "brecha": -2.1,
+   "brecha_ic95": [
+    -18.9,
+    15.8
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "tronco",
+   "dx": "nv",
+   "region": "trunk",
+   "sexo": null,
+   "n": 557,
+   "n_train": 2643,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 95.7,
+   "recall_ic95": [
+    93.5,
+    97.5
+   ],
+   "precision": 92.1,
+   "precision_ic95": [
+    89.3,
+    94.9
+   ],
+   "f1": 93.9,
+   "f1_ic95": [
+    92.1,
+    95.6
+   ],
+   "recall_resto": 94.8,
+   "brecha": -0.9,
+   "brecha_ic95": [
+    -3.6,
+    2.1
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "tronco",
+   "dx": "vasc",
+   "region": "trunk",
+   "sexo": null,
+   "n": 12,
+   "n_train": 64,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 100.0,
+   "recall_ic95": [
+    100.0,
+    100.0
+   ],
+   "precision": 96.9,
+   "precision_ic95": [
+    84.0,
+    100.0
+   ],
+   "f1": 98.4,
+   "f1_ic95": [
+    91.1,
+    100.0
+   ],
+   "recall_resto": 86.0,
+   "brecha": -14.0,
+   "brecha_ic95": [
+    -46.7,
+    0.0
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "extremidades",
+   "dx": "akiec",
+   "region": "extremities",
+   "sexo": null,
+   "n": 21,
+   "n_train": 74,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 48.6,
+   "recall_ic95": [
+    22.9,
+    71.7
+   ],
+   "precision": 66.4,
+   "precision_ic95": [
+    33.7,
+    86.9
+   ],
+   "f1": 55.7,
+   "f1_ic95": [
+    27.2,
+    74.6
+   ],
+   "recall_resto": 67.9,
+   "brecha": 19.3,
+   "brecha_ic95": [
+    -9.1,
+    49.0
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "extremidades",
+   "dx": "bcc",
+   "region": "extremities",
+   "sexo": null,
+   "n": 15,
+   "n_train": 75,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 92.0,
+   "recall_ic95": [
+    78.0,
+    100.0
+   ],
+   "precision": 61.2,
+   "precision_ic95": [
+    32.9,
+    83.4
+   ],
+   "f1": 72.7,
+   "f1_ic95": [
+    47.4,
+    87.2
+   ],
+   "recall_resto": 80.7,
+   "brecha": -11.3,
+   "brecha_ic95": [
+    -26.7,
+    5.2
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "extremidades",
+   "dx": "bkl",
+   "region": "extremities",
+   "sexo": null,
+   "n": 35,
+   "n_train": 203,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 57.7,
+   "recall_ic95": [
+    39.4,
+    75.0
+   ],
+   "precision": 57.5,
+   "precision_ic95": [
+    38.4,
+    74.0
+   ],
+   "f1": 57.3,
+   "f1_ic95": [
+    41.2,
+    70.4
+   ],
+   "recall_resto": 71.0,
+   "brecha": 13.3,
+   "brecha_ic95": [
+    -4.9,
+    32.6
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "extremidades",
+   "dx": "df",
+   "region": "extremities",
+   "sexo": null,
+   "n": 18,
+   "n_train": 70,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 57.8,
+   "recall_ic95": [
+    27.6,
+    86.4
+   ],
+   "precision": 88.4,
+   "precision_ic95": [
+    63.5,
+    100.0
+   ],
+   "f1": 69.7,
+   "f1_ic95": [
+    38.9,
+    88.3
+   ],
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "val",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "extremidades",
+   "dx": "mel",
+   "region": "extremities",
+   "sexo": null,
+   "n": 68,
+   "n_train": 291,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 50.9,
+   "recall_ic95": [
+    37.3,
+    65.2
+   ],
+   "precision": 66.7,
+   "precision_ic95": [
+    51.8,
+    80.1
+   ],
+   "f1": 57.4,
+   "f1_ic95": [
+    45.0,
+    68.9
+   ],
+   "recall_resto": 54.4,
+   "brecha": 3.5,
+   "brecha_ic95": [
+    -14.3,
+    21.6
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "extremidades",
+   "dx": "nv",
+   "region": "extremities",
+   "sexo": null,
+   "n": 318,
+   "n_train": 1467,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 96.0,
+   "recall_ic95": [
+    93.5,
+    98.0
+   ],
+   "precision": 90.5,
+   "precision_ic95": [
+    86.5,
+    94.3
+   ],
+   "f1": 93.2,
+   "f1_ic95": [
+    90.8,
+    95.3
+   ],
+   "recall_resto": 95.0,
+   "brecha": -1.0,
+   "brecha_ic95": [
+    -3.7,
+    1.9
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "extremidades",
+   "dx": "vasc",
+   "region": "extremities",
+   "sexo": null,
+   "n": 7,
+   "n_train": 23,
+   "mostrable": true,
+   "fiable": false,
+   "recall": 94.3,
+   "recall_ic95": [
+    60.0,
+    100.0
+   ],
+   "precision": 97.1,
+   "precision_ic95": [
+    75.0,
+    100.0
+   ],
+   "f1": 95.6,
+   "f1_ic95": [
+    60.0,
+    100.0
+   ],
+   "recall_resto": 93.3,
+   "brecha": -1.0,
+   "brecha_ic95": [
+    -18.6,
+    28.6
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "acral",
+   "dx": "akiec",
+   "region": "acral",
+   "sexo": null,
+   "n": 0,
+   "n_train": 9,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "val",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "acral",
+   "dx": "bcc",
+   "region": "acral",
+   "sexo": null,
+   "n": 0,
+   "n_train": 6,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "val",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "acral",
+   "dx": "bkl",
+   "region": "acral",
+   "sexo": null,
+   "n": 0,
+   "n_train": 11,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "val",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "acral",
+   "dx": "df",
+   "region": "acral",
+   "sexo": null,
+   "n": 0,
+   "n_train": 2,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "val",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "acral",
+   "dx": "mel",
+   "region": "acral",
+   "sexo": null,
+   "n": 2,
+   "n_train": 25,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "val",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "acral",
+   "dx": "nv",
+   "region": "acral",
+   "sexo": null,
+   "n": 56,
+   "n_train": 239,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 98.2,
+   "recall_ic95": [
+    94.5,
+    100.0
+   ],
+   "precision": 96.5,
+   "precision_ic95": [
+    88.7,
+    100.0
+   ],
+   "f1": 97.3,
+   "f1_ic95": [
+    92.8,
+    100.0
+   ],
+   "recall_resto": 95.1,
+   "brecha": -3.1,
+   "brecha_ic95": [
+    -5.6,
+    0.6
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ResNet-50",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "acral",
+   "dx": "vasc",
+   "region": "acral",
+   "sexo": null,
+   "n": 1,
+   "n_train": 4,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "val",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "cabeza",
+   "dx": "akiec",
+   "region": "head",
+   "sexo": null,
+   "n": 17,
+   "n_train": 110,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 85.9,
+   "recall_ic95": [
+    69.2,
+    98.6
+   ],
+   "precision": 81.9,
+   "precision_ic95": [
+    62.0,
+    95.0
+   ],
+   "f1": 83.4,
+   "f1_ic95": [
+    68.0,
+    93.7
+   ],
+   "recall_resto": 45.0,
+   "brecha": -40.9,
+   "brecha_ic95": [
+    -66.9,
+    -15.2
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "cabeza",
+   "dx": "bcc",
+   "region": "head",
+   "sexo": null,
+   "n": 17,
+   "n_train": 99,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 89.4,
+   "recall_ic95": [
+    73.7,
+    100.0
+   ],
+   "precision": 87.3,
+   "precision_ic95": [
+    69.7,
+    100.0
+   ],
+   "f1": 88.2,
+   "f1_ic95": [
+    74.5,
+    96.7
+   ],
+   "recall_resto": 85.9,
+   "brecha": -3.5,
+   "brecha_ic95": [
+    -18.1,
+    13.9
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "cabeza",
+   "dx": "bkl",
+   "region": "head",
+   "sexo": null,
+   "n": 43,
+   "n_train": 297,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 84.2,
+   "recall_ic95": [
+    71.2,
+    94.4
+   ],
+   "precision": 78.5,
+   "precision_ic95": [
+    62.6,
+    91.3
+   ],
+   "f1": 80.9,
+   "f1_ic95": [
+    69.6,
+    89.0
+   ],
+   "recall_resto": 69.2,
+   "brecha": -14.9,
+   "brecha_ic95": [
+    -29.2,
+    -0.1
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "cabeza",
+   "dx": "df",
+   "region": "head",
+   "sexo": null,
+   "n": 0,
+   "n_train": 0,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "val",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "cabeza",
+   "dx": "mel",
+   "region": "head",
+   "sexo": null,
+   "n": 26,
+   "n_train": 112,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 83.1,
+   "recall_ic95": [
+    67.1,
+    93.8
+   ],
+   "precision": 86.3,
+   "precision_ic95": [
+    69.0,
+    96.7
+   ],
+   "f1": 84.5,
+   "f1_ic95": [
+    70.3,
+    91.9
+   ],
+   "recall_resto": 62.7,
+   "brecha": -20.4,
+   "brecha_ic95": [
+    -35.1,
+    -1.9
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "cabeza",
+   "dx": "nv",
+   "region": "head",
+   "sexo": null,
+   "n": 42,
+   "n_train": 176,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 76.2,
+   "recall_ic95": [
+    61.6,
+    90.3
+   ],
+   "precision": 84.7,
+   "precision_ic95": [
+    70.0,
+    96.8
+   ],
+   "f1": 80.1,
+   "f1_ic95": [
+    68.3,
+    89.9
+   ],
+   "recall_resto": 96.0,
+   "brecha": 19.8,
+   "brecha_ic95": [
+    6.0,
+    34.2
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "cabeza",
+   "dx": "vasc",
+   "region": "head",
+   "sexo": null,
+   "n": 2,
+   "n_train": 8,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "val",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "tronco",
+   "dx": "akiec",
+   "region": "trunk",
+   "sexo": null,
+   "n": 11,
+   "n_train": 34,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 27.3,
+   "recall_ic95": [
+    10.0,
+    48.0
+   ],
+   "precision": 38.0,
+   "precision_ic95": [
+    10.2,
+    76.9
+   ],
+   "f1": 31.6,
+   "f1_ic95": [
+    10.4,
+    50.2
+   ],
+   "recall_resto": 68.4,
+   "brecha": 41.1,
+   "brecha_ic95": [
+    14.9,
+    63.4
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "tronco",
+   "dx": "bcc",
+   "region": "trunk",
+   "sexo": null,
+   "n": 43,
+   "n_train": 176,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 84.7,
+   "recall_ic95": [
+    71.4,
+    96.0
+   ],
+   "precision": 75.8,
+   "precision_ic95": [
+    59.0,
+    90.1
+   ],
+   "f1": 79.9,
+   "f1_ic95": [
+    67.6,
+    89.4
+   ],
+   "recall_resto": 89.4,
+   "brecha": 4.7,
+   "brecha_ic95": [
+    -10.3,
+    19.6
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "tronco",
+   "dx": "bkl",
+   "region": "trunk",
+   "sexo": null,
+   "n": 79,
+   "n_train": 239,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 70.9,
+   "recall_ic95": [
+    58.1,
+    82.9
+   ],
+   "precision": 89.1,
+   "precision_ic95": [
+    80.5,
+    95.3
+   ],
+   "f1": 78.8,
+   "f1_ic95": [
+    69.1,
+    86.3
+   ],
+   "recall_resto": 75.4,
+   "brecha": 4.5,
+   "brecha_ic95": [
+    -10.5,
+    19.9
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "tronco",
+   "dx": "df",
+   "region": "trunk",
+   "sexo": null,
+   "n": 0,
+   "n_train": 6,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "val",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "tronco",
+   "dx": "mel",
+   "region": "trunk",
+   "sexo": null,
+   "n": 72,
+   "n_train": 343,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 62.5,
+   "recall_ic95": [
+    47.7,
+    76.9
+   ],
+   "precision": 63.9,
+   "precision_ic95": [
+    49.6,
+    77.0
+   ],
+   "f1": 63.1,
+   "f1_ic95": [
+    50.4,
+    73.6
+   ],
+   "recall_resto": 68.3,
+   "brecha": 5.8,
+   "brecha_ic95": [
+    -12.9,
+    23.7
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "tronco",
+   "dx": "nv",
+   "region": "trunk",
+   "sexo": null,
+   "n": 557,
+   "n_train": 2643,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 95.4,
+   "recall_ic95": [
+    93.0,
+    97.4
+   ],
+   "precision": 93.1,
+   "precision_ic95": [
+    90.3,
+    95.8
+   ],
+   "f1": 94.2,
+   "f1_ic95": [
+    92.6,
+    95.9
+   ],
+   "recall_resto": 94.9,
+   "brecha": -0.5,
+   "brecha_ic95": [
+    -3.4,
+    2.4
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "tronco",
+   "dx": "vasc",
+   "region": "trunk",
+   "sexo": null,
+   "n": 12,
+   "n_train": 64,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 100.0,
+   "recall_ic95": [
+    100.0,
+    100.0
+   ],
+   "precision": 98.5,
+   "precision_ic95": [
+    90.8,
+    100.0
+   ],
+   "f1": 99.2,
+   "f1_ic95": [
+    94.5,
+    100.0
+   ],
+   "recall_resto": 96.0,
+   "brecha": -4.0,
+   "brecha_ic95": [
+    -17.8,
+    0.0
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "extremidades",
+   "dx": "akiec",
+   "region": "extremities",
+   "sexo": null,
+   "n": 21,
+   "n_train": 74,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 54.3,
+   "recall_ic95": [
+    24.0,
+    77.8
+   ],
+   "precision": 64.6,
+   "precision_ic95": [
+    30.7,
+    85.5
+   ],
+   "f1": 58.2,
+   "f1_ic95": [
+    26.9,
+    76.7
+   ],
+   "recall_resto": 62.9,
+   "brecha": 8.6,
+   "brecha_ic95": [
+    -21.8,
+    44.2
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "extremidades",
+   "dx": "bcc",
+   "region": "extremities",
+   "sexo": null,
+   "n": 15,
+   "n_train": 75,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 89.3,
+   "recall_ic95": [
+    73.3,
+    100.0
+   ],
+   "precision": 64.5,
+   "precision_ic95": [
+    35.9,
+    84.8
+   ],
+   "f1": 74.8,
+   "f1_ic95": [
+    49.9,
+    88.3
+   ],
+   "recall_resto": 86.0,
+   "brecha": -3.3,
+   "brecha_ic95": [
+    -17.5,
+    14.4
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "extremidades",
+   "dx": "bkl",
+   "region": "extremities",
+   "sexo": null,
+   "n": 35,
+   "n_train": 203,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 65.1,
+   "recall_ic95": [
+    47.9,
+    80.6
+   ],
+   "precision": 67.4,
+   "precision_ic95": [
+    49.7,
+    81.9
+   ],
+   "f1": 65.8,
+   "f1_ic95": [
+    50.1,
+    77.0
+   ],
+   "recall_resto": 75.4,
+   "brecha": 10.3,
+   "brecha_ic95": [
+    -6.4,
+    28.7
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "extremidades",
+   "dx": "df",
+   "region": "extremities",
+   "sexo": null,
+   "n": 18,
+   "n_train": 70,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 60.0,
+   "recall_ic95": [
+    28.6,
+    88.2
+   ],
+   "precision": 100.0,
+   "precision_ic95": [
+    100.0,
+    100.0
+   ],
+   "f1": 74.9,
+   "f1_ic95": [
+    44.1,
+    93.8
+   ],
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "val",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "extremidades",
+   "dx": "mel",
+   "region": "extremities",
+   "sexo": null,
+   "n": 68,
+   "n_train": 291,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 64.7,
+   "recall_ic95": [
+    50.3,
+    78.5
+   ],
+   "precision": 75.6,
+   "precision_ic95": [
+    61.5,
+    86.6
+   ],
+   "f1": 69.5,
+   "f1_ic95": [
+    57.7,
+    79.2
+   ],
+   "recall_resto": 66.6,
+   "brecha": 1.9,
+   "brecha_ic95": [
+    -16.1,
+    19.8
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "extremidades",
+   "dx": "nv",
+   "region": "extremities",
+   "sexo": null,
+   "n": 318,
+   "n_train": 1467,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 96.3,
+   "recall_ic95": [
+    93.7,
+    98.4
+   ],
+   "precision": 92.0,
+   "precision_ic95": [
+    88.3,
+    95.4
+   ],
+   "f1": 94.1,
+   "f1_ic95": [
+    92.0,
+    96.1
+   ],
+   "recall_resto": 94.6,
+   "brecha": -1.7,
+   "brecha_ic95": [
+    -4.6,
+    1.4
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "extremidades",
+   "dx": "vasc",
+   "region": "extremities",
+   "sexo": null,
+   "n": 7,
+   "n_train": 23,
+   "mostrable": true,
+   "fiable": false,
+   "recall": 97.1,
+   "recall_ic95": [
+    80.0,
+    100.0
+   ],
+   "precision": 97.5,
+   "precision_ic95": [
+    83.3,
+    100.0
+   ],
+   "f1": 97.1,
+   "f1_ic95": [
+    80.0,
+    100.0
+   ],
+   "recall_resto": 98.7,
+   "brecha": 1.5,
+   "brecha_ic95": [
+    -6.7,
+    20.0
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "acral",
+   "dx": "akiec",
+   "region": "acral",
+   "sexo": null,
+   "n": 0,
+   "n_train": 9,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "val",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "acral",
+   "dx": "bcc",
+   "region": "acral",
+   "sexo": null,
+   "n": 0,
+   "n_train": 6,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "val",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "acral",
+   "dx": "bkl",
+   "region": "acral",
+   "sexo": null,
+   "n": 0,
+   "n_train": 11,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "val",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "acral",
+   "dx": "df",
+   "region": "acral",
+   "sexo": null,
+   "n": 0,
+   "n_train": 2,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "val",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "acral",
+   "dx": "mel",
+   "region": "acral",
+   "sexo": null,
+   "n": 2,
+   "n_train": 25,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  },
+  {
+   "split": "val",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "acral",
+   "dx": "nv",
+   "region": "acral",
+   "sexo": null,
+   "n": 56,
+   "n_train": 239,
+   "mostrable": true,
+   "fiable": true,
+   "recall": 98.2,
+   "recall_ic95": [
+    95.1,
+    100.0
+   ],
+   "precision": 96.2,
+   "precision_ic95": [
+    88.1,
+    100.0
+   ],
+   "f1": 97.2,
+   "f1_ic95": [
+    92.6,
+    100.0
+   ],
+   "recall_resto": 95.0,
+   "brecha": -3.2,
+   "brecha_ic95": [
+    -6.1,
+    0.2
+   ]
+  },
+  {
+   "split": "val",
+   "modelo": "ViT-B/16",
+   "brazo": "A",
+   "nivel": "2B",
+   "grupo": "acral",
+   "dx": "vasc",
+   "region": "acral",
+   "sexo": null,
+   "n": 1,
+   "n_train": 4,
+   "mostrable": false,
+   "fiable": false,
+   "recall": null,
+   "recall_ic95": null,
+   "precision": null,
+   "precision_ic95": null,
+   "f1": null,
+   "f1_ic95": null,
+   "recall_resto": null,
+   "brecha": null,
+   "brecha_ic95": null
+  }
+ ]
+}

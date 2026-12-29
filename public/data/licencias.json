@@ -1,0 +1,25 @@
+{
+ "items": [
+  {
+   "que": "HAM10000",
+   "licencia": "CC BY-NC 4.0 (solo uso no comercial)",
+   "cita": "Tschandl P., Rosendahl C., Kittler H. The HAM10000 dataset, a large collection of multi-source dermatoscopic images of common pigmented skin lesions. Scientific Data 5, 180161 (2018).",
+   "url": "https://doi.org/10.7910/DVN/DBW86T"
+  },
+  {
+   "que": "Stable Diffusion v1-4 (CompVis)",
+   "licencia": "CreativeML OpenRAIL-M (con sus restricciones de uso)",
+   "url": "https://huggingface.co/CompVis/stable-diffusion-v1-4"
+  },
+  {
+   "que": "LoRA del TFG (abl3_largo15k, paso 15.000)",
+   "licencia": "solo uso no comercial (entrenada con HAM10000)",
+   "url": null
+  },
+  {
+   "que": "DINOv2-small (Meta)",
+   "licencia": "Apache 2.0",
+   "url": "https://huggingface.co/facebook/dinov2-small"
+  }
+ ]
+}
