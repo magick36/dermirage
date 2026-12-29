@@ -249,7 +249,6 @@
   },
   "datos": {
     "ejemplo": "SAMPLE data: neither the images nor the numbers are real.",
-    "cargando": "Loading images…",
     "sinDatos": "The images are on their way. Come back soon.",
     "error": "The images could not be loaded. Check your connection and reload the page.",
     "reintentar": "Try again"

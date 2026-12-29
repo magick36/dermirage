@@ -41,7 +41,7 @@
   grid-area: boton;
   justify-self: start;
   min-height: 2.75rem;
-  padding: 0.25rem 1rem;
+  padding: 0.25rem min(1rem, 4vw);
   white-space: nowrap;
 }
 .pasos-otros {
@@ -118,6 +118,13 @@
   outline-offset: 3px;
 }
 
+/* Entre el móvil y la tableta, la imagen no crece más de lo que da de sí (256 px de lado). */
+@media (max-width: 47.99rem) {
+  .pasos-tira,
+  .pasos-mandos {
+    max-width: calc(26rem + 2 * var(--margen));
+  }
+}
 @media (min-width: 48rem) {
   .pasos-tira {
     display: grid;
@@ -127,6 +134,8 @@
   .pasos-lesion {
     display: block;
     padding: 0.5rem 0.5rem 0;
+    hyphens: auto;
+    overflow-wrap: anywhere;
     font-size: 0.875rem;
     line-height: 1.35;
   }

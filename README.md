@@ -1,4 +1,6 @@
-# Web del TFG sobre imágenes dermatoscópicas sintéticas
+# Dermirage
+
+**La web:** https://magick36.github.io/dermirage/
 
 Web educativa, en castellano y en inglés, que enseña las imágenes de dermatoscopia que generó el modelo de un Trabajo de Fin de Grado (Ingeniería Informática, Universitat de Barcelona) junto a las reales, y en qué zonas del cuerpo falla más un clasificador.
 
@@ -18,7 +20,7 @@ npm run dev             # abre http://localhost:5173
 
 | Orden | Qué hace |
 |---|---|
-| `npm run dev` | La web en el ordenador, con recarga al guardar. En `#/muestra`, la página de diseño |
+| `npm run dev` | La web en el ordenador, con recarga al guardar |
 | `npm run datos:importar -- "ruta del zip"` | Cambia los datos de `public/data/` por los de un paquete nuevo, si está bien |
 | `npm run datos:validar` | Comprueba que el paquete de `public/data/` cumple el formato |
 | `npm run datos:ejemplo` | Crea un paquete falso en `public/data-ejemplo/` (nunca se publica) |
@@ -29,6 +31,7 @@ npm run dev             # abre http://localhost:5173
 ## Cómo está hecha
 
 - **Estática**: Vite, React, TypeScript y Tailwind CSS. Sin servidor, sin cookies, sin analítica y sin llamadas a otros servidores.
+- **Publicación**: cada subida a `main` se comprueba y se publica en GitHub Pages (`.github/workflows/publicar.yml`).
 - **Los datos mandan**: todo sale de `public/data/catalogo.json` y sus lotes. Para añadir imágenes se cambia el paquete, no el código.
 - **La silueta** es código: `scripts/silueta/` hace crecer los vasos con «colonización del espacio», y `src/silueta/` los pinta con WebGL. La parte roja de cada zona es proporcional a lo que acierta el clasificador ahí.
 - **Los textos** están en `src/i18n/es.json` y `src/i18n/en.json`. El nombre de la web y los enlaces, en `src/config.ts`.

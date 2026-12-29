@@ -249,7 +249,6 @@
   },
   "datos": {
     "ejemplo": "Datos de EJEMPLO: ni las imágenes ni los números son reales.",
-    "cargando": "Cargando imágenes…",
     "sinDatos": "Las imágenes están en camino. Vuelve pronto.",
     "error": "No se han podido cargar las imágenes. Comprueba la conexión y recarga la página.",
     "reintentar": "Volver a intentarlo"

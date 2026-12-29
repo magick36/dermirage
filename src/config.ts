@@ -10,6 +10,6 @@ export const SITIO = {
   enlaces: {
     memoria: '',
     presentacion: '',
-    codigo: '',
+    codigo: 'https://github.com/magick36/dermirage',
   },
 } as const
