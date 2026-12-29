@@ -41,7 +41,7 @@ function paquete(estropea: (p: { catalogo: Json; real: Json; sint: Json; silueta
   for (const [ruta, v] of [['catalogo.json', catalogo], ['lotes/r/lote.json', real], ['lotes/s/lote.json', sint], ['tfg/silueta.json', silueta], ['series/cfg/serie.json', cfg]] as const)
     if (!ficheros.has(ruta)) ficheros.set(ruta, JSON.stringify(v))
   return valida({
-    ficheros: new Set(ficheros.keys()),
+    ficheros: new Map([...ficheros].map(([ruta, v]) => [ruta, v.length])),
     texto: (r) => ficheros.get(r) as string,
     cabecera: (r) => (ficheros.get(r) as Uint8Array).subarray(0, 30),
   })
@@ -67,11 +67,17 @@ describe('valida', () => {
     ['un número con menos de 5 casos', (p) => void (p.silueta.filas[0].n = 2), /mostrable con menos de 5/],
     ['un intervalo al revés', (p) => void (p.silueta.filas[0].recall_ic95 = [90, 50]), /IC95 de recall al revés/],
     ['una tabla sin fuente', (p) => void delete p.silueta.fuente, /silueta: sin fuente/],
+    ['una tabla con la fuente de otra partición', (p) => void (p.silueta.fuente = { val: 'x.csv' }), /silueta: sin fuente/],
+    ['el nombre antiguo de la tabla', (p) => void (p.catalogo.tfg.tabla_antigua = 'tfg/tabla_antigua.json'), /datos:importar/],
     ['un lote sintético sin meta_pedida', (p) => void delete p.sint.meta_pedida, /meta_pedida/],
     ['un JSON roto', (p) => void p.ficheros.set('lotes/r/lote.json', '{'), /mal escrito/],
     ['un paquete sin licencias', (p) => void p.ficheros.delete('licencias.json'), /licencias: no existe/],
   ])('detecta %s', (_, estropea, mensaje) => {
     expect(paquete(estropea).errores.join('\n')).toMatch(mensaje)
+  })
+
+  it('admite una fuente por partición', () => {
+    expect(paquete((p) => void (p.silueta.fuente = { test: 'a.csv', val: 'b.csv' })).errores).toEqual([])
   })
 
   it('lo opcional puede faltar', () => {

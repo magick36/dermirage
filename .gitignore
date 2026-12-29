@@ -8,6 +8,9 @@ dist/
 # El paquete de ejemplo se genera con «npm run datos:ejemplo» y nunca se publica
 public/data-ejemplo/
 
+# Los .zip que deja el notebook: se importan con «npm run datos:importar» y no se suben a ningún sitio
+paquetes/
+
 # Capturas de cada paso
 capturas/
 .playwright-mcp/

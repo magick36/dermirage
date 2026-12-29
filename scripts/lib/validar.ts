@@ -6,8 +6,8 @@ import {
 import { medidasWebp } from './webp.ts'
 
 export interface Lector {
-  /** Todos los ficheros del paquete, con rutas relativas y «/». */
-  ficheros: ReadonlySet<string>
+  /** Todos los ficheros del paquete, con rutas relativas y «/», y lo que pesa cada uno en bytes. */
+  ficheros: ReadonlyMap<string, number>
   texto(ruta: string): string
   /** Los primeros bytes de un fichero. */
   cabecera(ruta: string): Uint8Array
@@ -190,8 +190,11 @@ export function valida(p: Lector): Informe {
     if (vacio(tfg[cual])) continue
     const t = lee(tfg[cual], cual)
     if (!t) continue
-    if (!esTexto(t.fuente)) errores.push(`${cual}: sin fuente, y cada cifra tiene que decir de dónde sale`)
     const filas = lista(t.filas)
+    // La fuente es una frase o una por partición: { test: …, val: … }.
+    const { fuente } = t
+    if (!esTexto(fuente) && !(esObjeto(fuente) && filas.every((f) => esTexto(fuente[String(f.split)]))))
+      errores.push(`${cual}: sin fuente, y cada cifra tiene que decir de dónde sale`)
     if (!filas.length) errores.push(`${cual}: sin filas`)
     const vistas = new Set<string>()
     for (const f of filas) tabla(f, cual, vistas)
@@ -232,6 +235,9 @@ export function valida(p: Lector): Informe {
       else if (esNumero(v) && (v < a - 0.05 || v > b + 0.05)) apunta(`${que}: ${m} fuera de su IC95`, donde, false)
     }
   }
+  for (const k of Object.keys(tfg))
+    if (!['silueta', 'tabla_niveles', 'resultados'].includes(k))
+      errores.push(`catalogo.json: la web no conoce «tfg.${k}» (si es la tabla por niveles con otro nombre, «npm run datos:importar» se lo cambia)`)
   if (!vacio(tfg.resultados)) {
     const r = lee(tfg.resultados, 'resultados')
     if (r && (!lista(r.global).length || !lista(r.hipotesis).length)) errores.push('resultados: faltan «global» o «hipotesis»')
@@ -243,13 +249,18 @@ export function valida(p: Lector): Informe {
     errores.push('licencias: vacías o incompletas')
 
   /* Lo que sobra también se publicaría. */
-  for (const f of p.ficheros) {
+  for (const f of p.ficheros.keys()) {
     if (usados.has(f)) continue
     if (/^(lotes|series)\//.test(f)) apunta('ficheros que no están en el catálogo y se publicarían (¿restos de un paquete anterior? Vacía public/data/ y descomprime otra vez)', f)
     else if (!/^tfg\/tablas\/[^/]+\.csv$/.test(f) && f !== 'EJEMPLO.txt') apunta('ficheros que el formato no menciona', f, false)
   }
-  for (const f of p.ficheros)
+  for (const f of p.ficheros.keys())
     if (/\.(json|csv|txt)$/.test(f) && /[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(p.texto(f))) apunta('posibles correos electrónicos dentro de los datos', f, false)
+
+  /* Lo que admite GitHub. */
+  for (const [f, bytes] of p.ficheros) if (bytes > 95e6) errores.push(`${f} pesa ${Math.round(bytes / 1e6)} MB, y GitHub no admite ficheros de más de 100`)
+  const megas = [...p.ficheros.values()].reduce((s, v) => s + v, 0) / 1e6
+  if (megas > 900) avisos.push(`el paquete pesa ${Math.round(megas)} MB, y GitHub Pages admite 1 GB en total`)
 
   for (const [que, { donde, error }] of repetidos) {
     const ejemplos = donde.slice(0, 3).join('; ') + (donde.length > 3 ? '…' : '')

@@ -11,6 +11,7 @@
     "tipos": "tsc -b",
     "lint": "oxlint",
     "test": "vitest run",
+    "datos:importar": "tsx scripts/datos-importar.ts",
     "datos:ejemplo": "tsx scripts/datos-ejemplo.ts",
     "datos:validar": "tsx scripts/datos-validar.ts",
     "silueta:generar": "tsx scripts/silueta/generar.ts"

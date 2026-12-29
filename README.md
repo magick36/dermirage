@@ -19,6 +19,7 @@ npm run dev             # abre http://localhost:5173
 | Orden | Qué hace |
 |---|---|
 | `npm run dev` | La web en el ordenador, con recarga al guardar. En `#/muestra`, la página de diseño |
+| `npm run datos:importar -- "ruta del zip"` | Cambia los datos de `public/data/` por los de un paquete nuevo, si está bien |
 | `npm run datos:validar` | Comprueba que el paquete de `public/data/` cumple el formato |
 | `npm run datos:ejemplo` | Crea un paquete falso en `public/data-ejemplo/` (nunca se publica) |
 | `npm test` · `npm run lint` · `npm run tipos` | Pruebas, estilo y tipos |

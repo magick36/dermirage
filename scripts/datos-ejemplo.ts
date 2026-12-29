@@ -195,9 +195,10 @@ const casillas = (niveles: readonly Nivel[]) =>
     return SEXOS.flatMap((s) => REGIONES.map((r) => fila(split, m, dx, nivel, r, s)))
   }))))
 const nota = ambos('números inventados por un programa', 'numbers made up by a script')
-const silueta: TablaSilueta = { fuente: 'scripts/datos-ejemplo.ts', nota, filas: casillas(['2B']) }
+const fuente = { test: 'scripts/datos-ejemplo.ts', val: 'scripts/datos-ejemplo.ts' }
+const silueta: TablaSilueta = { fuente, nota, filas: casillas(['2B']) }
 json('tfg/silueta.json', silueta)
-json('tfg/tabla_niveles.json', { fuente: 'scripts/datos-ejemplo.ts', nota, filas: casillas(['1', '2A', '2B', '3']) } satisfies TablaSilueta)
+json('tfg/tabla_niveles.json', { fuente, nota, filas: casillas(['1', '2A', '2B', '3']) } satisfies TablaSilueta)
 const resultados: Resultados = {
   global: ['ResNet-50', 'ViT-B/16'].flatMap((modelo) => ['A', 'B', 'C1'].map((brazo) => ({ modelo, brazo, f1_macro: 55.5, ic95: '[44.4, 66.6]' }))),
   hipotesis: ['H1', 'H2', 'H3', 'H4'].map((h) => ({ hipotesis: h, estimacion: 0, ic95: '[-11.1, 11.1]', veredicto: 'EJEMPLO' })),

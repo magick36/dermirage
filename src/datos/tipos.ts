@@ -18,7 +18,7 @@ export interface EntradaLote {
 export interface Catalogo {
   formato: string
   generado: string
-  notebook?: { modulo: string; huella: string }
+  notebook?: { modulo: string; version?: string; huella: string }
   lotes: EntradaLote[]
   series?: { id: string; ruta: string }[] | null
   nube?: string | null
@@ -125,8 +125,10 @@ export interface FilaTabla {
   mostrable: boolean
   fiable: boolean
 }
+/** De dónde sale una tabla: una frase, o una por partición. */
+export type Fuente = string | Partial<Record<Particion, string>>
 export interface TablaSilueta {
-  fuente: string
+  fuente: Fuente
   nota: Bilingue
   filas: FilaTabla[]
 }
@@ -134,12 +136,13 @@ export type TablaNiveles = TablaSilueta
 
 /** Copiadas de los CSV del TFG: el formato no fija sus columnas. */
 export interface Resultados {
+  fuente?: string | Record<string, string>
   global: Record<string, unknown>[]
   hipotesis: Record<string, unknown>[]
 }
 
 export interface Licencias {
-  items: { que: string; licencia: string; cita?: string; url?: string }[]
+  items: { que: string; licencia: string; cita?: string | null; url?: string | null }[]
 }
 
 /** Una imagen lista para usar en la web: con su lote y con las rutas completas. */
