@@ -97,6 +97,9 @@ export function Placa({ abierta: { lista, i }, desde, alIr, alCerrar }: {
   )
 }
 
+/** Los filtros automáticos del notebook que la web sabe explicar. */
+const PUERTAS = ['negra', 'memorizada_8_orientaciones', 'no_parece_la_clase'] as const
+
 function Datos({ imagen: i }: { imagen: Imagen }) {
   const { t, num, idioma } = useIdioma()
   const { lotes } = useDatos()
@@ -106,6 +109,7 @@ function Datos({ imagen: i }: { imagen: Imagen }) {
   const pedida = sintetica && lote?.meta_pedida !== false
   const persona = [i.age === null ? null : t('buscador.anos', { n: i.age }), i.sex && t(`sexo.${i.sex}`).toLowerCase()].filter(Boolean).join(', ')
   const g = lote?.generador
+  const puertas = PUERTAS.filter((p) => lote?.puertas?.includes(p))
   const licencia = !sintetica && licencias?.items.find((l) => l.que.includes('HAM10000'))
   return (
     <div className="placa-datos">
@@ -139,6 +143,11 @@ function Datos({ imagen: i }: { imagen: Imagen }) {
         {lote?.seleccion && (
           <Dato nombre={t('placa.seleccion')} ancho>
             {lote.seleccion[idioma]}
+          </Dato>
+        )}
+        {puertas.length > 0 && (
+          <Dato nombre={t('puertas.que')} ancho>
+            {puertas.map((p) => t(`puertas.${p}`)).join('; ')}
           </Dato>
         )}
         {licencia && (

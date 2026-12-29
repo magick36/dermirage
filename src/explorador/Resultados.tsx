@@ -36,7 +36,9 @@ export function Resultados({ ref, filtro, grupos, tipo, alTipo, alFiltrar, alAbr
 
   return (
     <section ref={ref} className="resultados" aria-label={t('resultados.nombre')}>
-      <p className="text-nota text-suave">{t('buscador.transparencia')}</p>
+      <p className="text-nota text-suave">
+        {t('buscador.transparencia')} {t('resultados.raras')}
+      </p>
       <h2 className="mt-3 text-subtitulo leading-tight">{vacio ? t('resultados.todas') : conMayuscula(frase(filtro, idioma))}</h2>
       <fieldset className="segmentos">
         <legend className="solo-lectores">{t('resultados.mostrar')}</legend>
