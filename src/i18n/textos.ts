@@ -49,7 +49,9 @@ export function numero(idioma: Idioma, n: number, decimales = 0): string {
   return new Intl.NumberFormat(REGIONAL[idioma], {
     minimumFractionDigits: decimales,
     maximumFractionDigits: decimales,
-  }).format(n)
+  })
+    .format(n)
+    .replace('-', '\u2212')
 }
 
 /** Un porcentaje que ya viene en tanto por ciento (71.1 → «71,1 %» o «71.1%»). */

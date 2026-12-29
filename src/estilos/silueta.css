@@ -1,0 +1,59 @@
+/* La silueta: cuerpo, vasos y zonas ocupan el mismo sitio, uno encima de otro. */
+.silueta {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  animation: aparece 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.silueta > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.silueta > canvas {
+  pointer-events: none;
+}
+@keyframes aparece {
+  from {
+    opacity: 0;
+  }
+}
+.cuerpo-arriba {
+  stop-color: var(--cuerpo-arriba);
+}
+.cuerpo-abajo {
+  stop-color: var(--cuerpo-abajo);
+}
+.cuerpo {
+  stroke: var(--cuerpo-borde);
+  stroke-width: 1.4;
+  filter: var(--cuerpo-sombra);
+}
+/* La luz de cada zona va debajo de los vasos; lo que se pulsa, encima y transparente. */
+.zona-luz {
+  fill: var(--zona);
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
+}
+.zona-luz[data-activa] {
+  opacity: 1;
+}
+/* El trazo invisible agranda la diana: una oreja mide menos que la yema de un dedo. */
+.zona {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  outline: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.zona[data-pequena]:not(:focus-visible) {
+  stroke-width: 18;
+}
+.zona:focus-visible {
+  stroke: var(--foco);
+}

@@ -5,7 +5,7 @@
  * crece hacia los que tiene más cerca, en tres pasadas (gruesa, media y fina).
  */
 import { type Cara, rejilla, zona, type Zona } from './cuerpo.ts'
-import { CENTRALES, PARES, SALIDAS, type Linea, type Tipo } from './trazado.ts'
+import { type Linea, SALIDAS, type Tipo, TRAZADO } from './trazado.ts'
 
 export interface Cadena {
   tipo: Tipo
@@ -99,7 +99,7 @@ export interface Opciones {
 }
 
 export function creceVasos(cara: Cara, { semilla = 7, paso = 2.4, finura = 5.4 }: Opciones = {}) {
-  const r = rejilla(1)
+  const r = rejilla(cara)
   const rnd = azar(semilla)
   const cadenas: Cadena[] = []
   const f1 = rnd() * 9
@@ -187,8 +187,8 @@ export function creceVasos(cara: Cara, { semilla = 7, paso = 2.4, finura = 5.4 }
         p = anade(x, y, p, 0, ext)
       })
     }
-    CENTRALES[tipo].forEach((l) => traza(l, 1))
-    PARES[tipo].forEach((l) => {
+    TRAZADO[cara].centrales[tipo].forEach((l) => traza(l, 1))
+    TRAZADO[cara].pares[tipo].forEach((l) => {
       traza(l, 1)
       traza(l, -1)
     })

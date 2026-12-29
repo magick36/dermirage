@@ -16,7 +16,8 @@ describe('textos', () => {
     for (const [k, v] of a) {
       expect(v.trim(), k).not.toBe('')
       expect(b.get(k)!.trim(), k).not.toBe('')
-      expect(huecos(b.get(k)!), k).toEqual(huecos(v))
+      // El inglés dice «a 60-year-old» pero «an 80-year-old»: ese hueco no está en castellano.
+      expect(huecos(b.get(k)!).filter((h) => !(k.startsWith('persona.') && h === 'a')), k).toEqual(huecos(v))
     }
   })
   it('hay nombre para cada lesión, localización y región', () => {
@@ -45,5 +46,6 @@ it('escribe los números como en cada idioma', () => {
   expect(porcentaje('es', 71.1)).toBe('71,1\u00a0%')
   expect(porcentaje('en', 71.1)).toBe('71.1%')
   expect(numero('en', 7011)).toBe('7,011')
+  expect(numero('es', -10.6, 1)).toBe('\u221210,6')
   expect(numero('es', 27011)).toBe('27.011')
 })

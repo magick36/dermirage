@@ -104,7 +104,7 @@ function trazo(curvas: P[][], tolerancia: number): string {
 }
 
 export function contornos(cara: Cara) {
-  const r = rejilla(1)
+  const r = rejilla(cara)
   const nx = SEMIANCHO * 2 + 1
   const ny = ALTO + 14
   const aMundo = (i: number, j: number): P => [i - SEMIANCHO, j - 6]

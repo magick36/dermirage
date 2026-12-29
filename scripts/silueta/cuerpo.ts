@@ -6,8 +6,9 @@
  * Es una figura humana neutra y estilizada, no un atlas médico.
  */
 import type { Localizacion } from '../../src/datos/vocabulario.ts'
+import type { Cara } from '../../src/silueta/geometria.ts'
 
-export type Cara = 'frente' | 'espalda'
+export type { Cara }
 export const ALTO = 1004
 export const SEMIANCHO = 236
 
@@ -55,6 +56,9 @@ const PIE: Nodo[] = [[49, 946, 16.6], [51, 962, 17.6], [55, 977, 20.4]]
 const DEDOS_PIE: Nodo[] = [
   [41.4, 989.5, 6.8], [50.6, 993.6, 5.4], [58.8, 993.6, 4.9], [66, 991, 4.5], [72, 986.4, 4.1],
 ]
+/** De espaldas se ven el talón y, detrás, el canto de fuera del pie. */
+const TALON: Nodo[] = [[49, 946, 16.4], [49.4, 960, 16.2], [49.6, 974, 17.4], [50, 981, 17.2]]
+const CANTO: Nodo = [66, 988, 8.6]
 
 /** Curva suave que pasa por todos los puntos (Catmull-Rom), troceada en segmentos cortos. */
 function curva(nodos: readonly Nodo[], trozos = 6): Nodo[] {
@@ -109,6 +113,7 @@ const piernaDentro = tabla(PIERNA_DENTRO)
 const brazo = curva(BRAZO)
 const dedos = DEDOS.map((d) => curva(d, 4))
 const pie = curva(PIE, 4)
+const talon = curva(TALON, 4)
 
 function dCadena(h: readonly Nodo[], x: number, y: number): number {
   let mejor = Infinity
@@ -150,7 +155,8 @@ const dPierna = (ax: number, y: number) =>
     442 - y,
     y - 960,
   )
-function dPie(ax: number, y: number): number {
+function dPie(ax: number, y: number, cara: Cara): number {
+  if (cara === 'espalda') return funde(dCadena(talon, ax, y), Math.hypot(ax - CANTO[0], (y - CANTO[1]) * 1.15) - CANTO[2], 9)
   let d = dCadena(pie, ax, y)
   for (const [cx, cy, r] of DEDOS_PIE) d = funde(d, Math.hypot(ax - cx, (y - cy) * 0.92) - r, 2.6)
   return d
@@ -161,13 +167,13 @@ function dBrazo(ax: number, y: number): number {
   return d
 }
 
-export function distancia(x: number, y: number): number {
+export function distancia(x: number, y: number, cara: Cara): number {
   const ax = Math.abs(x)
   let d = Infinity
   if (y < 200) d = funde(funde(dCabeza(ax, y), dTronco(ax, y), 9), dOreja(ax, y), 2.4)
   else if (y < 560) d = dTronco(ax, y)
   if (y > 430) d = funde(d, dPierna(ax, y), 9)
-  if (y > 900) d = funde(d, dPie(ax, y), 8)
+  if (y > 900) d = funde(d, dPie(ax, y, cara), 8)
   if (y > 140 && y < 620) d = funde(d, dBrazo(ax, y), 12)
   return d
 }
@@ -202,12 +208,12 @@ export function zona(x: number, y: number, cara: Cara): Zona {
 }
 
 /** La distancia precalculada en una rejilla (medio cuerpo), para consultarla muchas veces. */
-export function rejilla(paso = 1) {
+export function rejilla(cara: Cara, paso = 1) {
   const nx = Math.ceil(SEMIANCHO / paso) + 2
   const ny = Math.ceil((ALTO + 12) / paso) + 2
   const y0 = -6
   const v = new Float32Array(nx * ny)
-  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) v[j * nx + i] = distancia(i * paso, y0 + j * paso)
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) v[j * nx + i] = distancia(i * paso, y0 + j * paso, cara)
   const leer = (x: number, y: number) => {
     const u = Math.min(nx - 1.001, Math.abs(x) / paso)
     const w = Math.min(ny - 1.001, Math.max(0, (y - y0) / paso))

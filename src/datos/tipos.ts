@@ -36,6 +36,8 @@ export interface ImagenLote {
   sex: Sexo | null
   prompt?: string | null
   seed?: number | null
+  /** Identificador en HAM10000 (ISIC_…), solo en las reales. */
+  image_id?: string | null
   lesion_id?: string | null
   dx_type?: DiagnosticoPor | null
   sim_train?: number | null

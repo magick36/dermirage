@@ -88,3 +88,4 @@ function genera(cara: Cara) {
 }
 
 genera('frente')
+genera('espalda')

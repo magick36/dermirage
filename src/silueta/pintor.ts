@@ -2,8 +2,8 @@
  * Pinta los vasos con WebGL 2. Cada fotograma: la sombra de los vasos gruesos, el
  * resplandor de la onda (se pinta en pequeño, se desenfoca y se suma) y los vasos.
  */
-import type { Aspecto } from './aspectos.ts'
-import { creaMalla, CUERPO, estiron, POR_VERTICE, type Vaso } from './geometria.ts'
+import { type Cara, creaMalla, CUERPO, estiron, POR_VERTICE, type Vaso } from './geometria.ts'
+import { SANGRE } from './sangre.ts'
 
 export const MAX_ZONAS = 16
 /** Bloques de texto por debajo de los cuales pasan los vasos. */
@@ -22,12 +22,20 @@ export interface Encuadre {
 }
 
 export interface Objetivo {
-  aspecto: Aspecto
-  /** Por zona: parte de las ramas con sangre (0-1). null: todas. */
+  /** Por zona: parte de las ramas con sangre (0-1), o −1 si no hay casos para medirla. null: todas con sangre. */
   riego: ArrayLike<number> | null
   /** Por zona: 1 si está señalada. */
   foco: ArrayLike<number>
 }
+
+/**
+ * El giro es el de una carta: el mismo que hace el CSS `perspective() rotateY()` sobre el
+ * contorno, para que los vasos y el cuerpo giren a la vez.
+ */
+export const PERSPECTIVA = 1600
+/** De 0 (de frente) a 1 (de espaldas): qué cara se ve y cuánto está girada, en grados. */
+export const caraDe = (giro: number): Cara => (giro < 0.5 ? 'frente' : 'espalda')
+export const gradosDe = (giro: number) => (giro < 0.5 ? giro : giro - 1) * 180
 
 const COMUN = /* glsl */ `#version 300 es
 precision highp float;
@@ -45,21 +53,30 @@ layout(location = 0) in vec4 aSitio;  // x, y, normal
 layout(location = 1) in vec4 aForma;  // lado, radio, distancia, umbral
 layout(location = 2) in vec4 aTipo;   // vena, fase, zona, fuera
 uniform vec2 uLienzo, uOrigen, uEstira;
+uniform vec4 uGiro;                   // coseno, seno / perspectiva, altura del centro
 uniform float uEscala, uDensidad, uMinimo, uLatido, uPase, uHayFoco, uFuera;
-uniform float uRiego[${MAX_ZONAS}], uFoco[${MAX_ZONAS}];
+uniform float uRiego[${MAX_ZONAS}], uFoco[${MAX_ZONAS}], uDato[${MAX_ZONAS}];
 uniform vec4 uFases;
-out float vLado, vAncho, vTotal, vD, vVena, vLleno, vAlfa, vFino;
+out float vLado, vAncho, vTotal, vD, vVena, vLleno, vDato, vAlfa, vFino;
 const float CUERPO = ${CUERPO}.;
 void main() {
   int zona = int(aTipo.z);
   float foco = uFoco[zona];
   vLleno = 1. - smoothstep(-.03, .03, aForma.w - uRiego[zona]);
-  if (aTipo.w > .5 || aTipo.y < .5) vLleno = 1.;
-  float golpeAqui = onda(aForma.z, aTipo.x) * vLleno;
+  vDato = uDato[zona];
+  if (aTipo.w > .5 || aTipo.y < .5) vLleno = vDato = 1.;
+  float golpeAqui = onda(aForma.z, aTipo.x) * vLleno * vDato;
 
+  /* El cuerpo gira como una carta; lo que sale por los lados sigue pegado a él y al borde. */
   vec2 p = aSitio.xy;
-  if (aTipo.w > .5 && abs(p.x) > CUERPO)
-    p.x = sign(p.x) * (CUERPO + (abs(p.x) - CUERPO) * (p.x < 0. ? uEstira.x : uEstira.y));
+  float cerca = 1. / (1. + p.x * uEscala * uGiro.y);
+  float plano = uGiro.x;
+  if (aTipo.w > .5 && abs(p.x) > CUERPO) {
+    float resto = abs(p.x) - CUERPO;
+    cerca = mix(1. / (1. + sign(p.x) * CUERPO * uEscala * uGiro.y), 1., smoothstep(0., 220., resto));
+    p.x = sign(p.x) * (CUERPO * uGiro.x + resto * (p.x < 0. ? uEstira.x : uEstira.y));
+    plano = 1.;
+  } else p.x *= uGiro.x;
 
   float radio = aForma.y * uEscala * (1. + uLatido * golpeAqui) * (1. + .25 * foco);
   vAncho = max(radio, uMinimo);
@@ -73,15 +90,16 @@ void main() {
   vAlfa *= mix(1., mix(.5, 1.15, foco), uHayFoco * (aTipo.w > .5 ? .8 : 1.));
   if (uPase > 1.5 && (aTipo.y > .5 || aTipo.w > .5)) vAlfa = 0.;
 
-  vec2 q = p * uEscala + uOrigen + aSitio.zw * aForma.x * vTotal;
+  vec2 q = p * uEscala + aSitio.zw * vec2(plano, 1.) * aForma.x * vTotal;
+  q = vec2(q.x * cerca, (q.y - uGiro.z) * cerca + uGiro.z) + uOrigen;
   if (uPase > 1.5) q += vec2(1., 3.5) * uDensidad;
   gl_Position = vec4(q / uLienzo * vec2(2., -2.) + vec2(-1., 1.), 0., 1.);
 }`
 
 const PIXELES = `${COMUN}
-in float vLado, vAncho, vTotal, vD, vVena, vLleno, vAlfa, vFino;
-uniform vec3 uArteriaCerca, uArteriaLejos, uVenaCerca, uVenaLejos, uVacio, uOndaArteria, uOndaVena, uSombra;
-uniform float uPase, uOnda, uChispa, uSombraAlfa, uVolumen, uReflejo, uVacioAlfa, uDensidad;
+in float vLado, vAncho, vTotal, vD, vVena, vLleno, vDato, vAlfa, vFino;
+uniform vec3 uArteriaCerca, uArteriaLejos, uVenaCerca, uVenaLejos, uVacio, uSinDato, uOndaArteria, uOndaVena, uSombra;
+uniform float uPase, uOnda, uSombraAlfa, uVolumen, uReflejo, uDensidad;
 uniform vec2 uLienzo;
 uniform vec4 uTextos[${MAX_TEXTOS}];
 out vec4 color;
@@ -89,7 +107,7 @@ void main() {
   if (vAlfa <= .001) discard;
   float e = vLado * vTotal;          // px desde el eje
   float s = clamp(e / vAncho, -1., 1.);
-  float p = onda(vD, vVena) * vLleno;
+  float p = onda(vD, vVena) * vLleno * vDato;
   vec3 c;
   float a = (1. - smoothstep(vAncho - .5, vAncho + .5, abs(e))) * vFino;
   float grueso = smoothstep(.8, 3., vAncho / uDensidad);
@@ -97,18 +115,17 @@ void main() {
     float lejos = smoothstep(0., 1., vD / 820.);
     c = vVena > .5 ? mix(uVenaCerca, uVenaLejos, lejos) : mix(uArteriaCerca, uArteriaLejos, lejos);
     c = mix(c, vVena > .5 ? uOndaVena : uOndaArteria, p * uOnda);
-    c = mix(c, vec3(1., .93, .9), uChispa * grueso * p * p * p * (1. - s * s));
     c *= 1. - uVolumen * grueso * pow(abs(s), 3.);
     c += uReflejo * grueso * smoothstep(.45, 0., abs(s + .32)) * vLleno;
-    c = mix(uVacio, c, vLleno);
-    a *= mix(uVacioAlfa, 1., vLleno);
+    c = mix(uSinDato, mix(uVacio, c, vLleno), vDato);
+    a *= mix(.6, mix(1.6, 1., vLleno), vDato);   // lo azul, algo más firme: las ramas finas apenas se verían
   } else if (uPase < 1.5) {
     c = vVena > .5 ? uOndaVena : uOndaArteria;   // solo la luz de la onda, para el resplandor
     a *= p;
   } else {
     float q = abs(vLado);
     c = uSombra;
-    a = exp(-q * q * 4.5) * (1. - q * q) * uSombraAlfa * vLleno;
+    a = exp(-q * q * 4.5) * (1. - q * q) * uSombraAlfa * vLleno * vDato;
   }
   /* Bajo el texto, los vasos se atenúan para que se lea. */
   vec2 px = vec2(gl_FragCoord.x, uLienzo.y - gl_FragCoord.y);
@@ -147,51 +164,42 @@ const SUMA = /* glsl */ `#version 300 es
 precision highp float;
 in vec2 vUv;
 uniform sampler2D uLuz;
-uniform float uHalo, uAditivo;
+uniform float uHalo;
 out vec4 color;
 void main() {
   vec4 l = texture(uLuz, vUv) * uHalo;
   l = 1. - exp(-l);   // no se quema aunque se junten muchos vasos
   float grano = (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 255.;
-  l.rgb = max(vec3(0.), l.rgb + grano * smoothstep(0., .01, l.a));
-  // Para sumar luz basta con tapar lo mínimo: el color más fuerte de los tres.
-  color = vec4(l.rgb, mix(max(l.a, 0.), max(l.r, max(l.g, l.b)), uAditivo));
+  color = vec4(max(vec3(0.), l.rgb + grano * smoothstep(0., .01, l.a)), max(l.a, 0.));
 }`
 
 /** El resplandor se calcula a la cuarta parte de tamaño: es luz difusa y cuesta 16 veces menos. */
 const REDUCCION = 4
 
-/** Campos de Aspecto que son uniformes tal cual: nombre → si es color. */
-const UNIFORMES = {
-  arteriaCerca: 3, arteriaLejos: 3, venaCerca: 3, venaLejos: 3, vacio: 3, ondaArteria: 3, ondaVena: 3, sombra: 3,
-  vacioAlfa: 1, onda: 1, chispa: 1, latido: 1, sombraAlfa: 1, volumen: 1, reflejo: 1,
-  fases: 4, fuera: 1, largo: 1, cola: 1, frente: 1, eco: 1,
-} as const satisfies Partial<Record<keyof Aspecto, 1 | 3 | 4>>
-const CAMPOS = Object.keys(UNIFORMES) as (keyof typeof UNIFORMES)[]
-/** Y los que usa el resto del pintor. */
-const SUELTOS = ['velocidad', 'halo', 'haloRadio', 'aditivo'] as const
-type Campo = (typeof CAMPOS)[number] | (typeof SUELTOS)[number]
+/** Los uniformes de los vasos que salen tal cual de SANGRE y no cambian nunca. */
+const COLORES = ['arteriaCerca', 'arteriaLejos', 'venaCerca', 'venaLejos', 'vacio', 'sinDato', 'ondaArteria', 'ondaVena', 'sombra'] as const
+const VALORES = ['onda', 'latido', 'sombraAlfa', 'volumen', 'reflejo', 'fuera', 'largo', 'cola', 'frente', 'eco'] as const
 const uniforme = (c: string) => 'u' + c[0]!.toUpperCase() + c.slice(1)
-
-const lista = (v: number | readonly number[], color: boolean) => (typeof v === 'number' ? [v] : v.map((n) => (color ? n / 255 : n)))
 
 export class Pintor {
   private readonly lienzo: HTMLCanvasElement
   private readonly gl: WebGL2RenderingContext
-  private readonly malla: ReturnType<typeof creaMalla>
+  /** Cada cara con su malla y, cuando está en la tarjeta gráfica, su cinta. */
+  private readonly mallas = new Map<Cara, { malla: ReturnType<typeof creaMalla>; cinta: WebGLVertexArrayObject | null }>()
   private programas: Record<'vasos' | 'desenfoca' | 'suma', WebGLProgram> | null = null
   private sitios = new Map<string, WebGLUniformLocation | null>()
-  private cinta: WebGLVertexArrayObject | null = null
   private nada: WebGLVertexArrayObject | null = null
   private luces: { textura: WebGLTexture; marco: WebGLFramebuffer }[] = []
   /** Con 16 bits por color, el resplandor se apaga sin escalones. */
   private fina = false
   private encuadre: Encuadre | null = null
   private objetivo: Objetivo | null = null
-  private valores = new Map<Campo, number[]>()
+  private giro = 0
   private riego = new Float32Array(MAX_ZONAS).fill(1)
+  private dato = new Float32Array(MAX_ZONAS).fill(1)
   private foco = new Float32Array(MAX_ZONAS)
   private hayFoco = 0
+  private hayRiego = 0
   private avance = 150
   private turno = 0
   private antes = 0
@@ -199,17 +207,16 @@ export class Pintor {
   private quieto = false
 
   /** Devuelve null si el navegador no puede con WebGL 2. */
-  static crea(lienzo: HTMLCanvasElement, vasos: readonly Vaso[]): Pintor | null {
+  static crea(lienzo: HTMLCanvasElement): Pintor | null {
     const gl = lienzo.getContext('webgl2', { alpha: true, antialias: false, depth: false, powerPreference: 'low-power' })
     if (!gl) return null
-    const p = new Pintor(lienzo, gl, vasos)
+    const p = new Pintor(lienzo, gl)
     return p.prepara() ? p : null
   }
 
-  private constructor(lienzo: HTMLCanvasElement, gl: WebGL2RenderingContext, vasos: readonly Vaso[]) {
+  private constructor(lienzo: HTMLCanvasElement, gl: WebGL2RenderingContext) {
     this.lienzo = lienzo
     this.gl = gl
-    this.malla = creaMalla(vasos)
     lienzo.addEventListener('webglcontextlost', this.pierde)
     lienzo.addEventListener('webglcontextrestored', this.recupera)
   }
@@ -249,19 +256,43 @@ export class Pintor {
     this.lienzo.width = 0
     this.fina = !!(gl.getExtension('EXT_color_buffer_float') ?? gl.getExtension('EXT_color_buffer_half_float'))
     this.nada = gl.createVertexArray()
-    this.cinta = gl.createVertexArray()
-    gl.bindVertexArray(this.cinta)
+    for (const cara of this.mallas.keys()) this.sube(cara)
+    gl.enable(gl.BLEND)
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+    gl.useProgram(vasos)
+    for (const c of COLORES) gl.uniform3fv(this.u(uniforme(c)), SANGRE[c].map((n) => n / 255))
+    for (const c of VALORES) gl.uniform1f(this.u(uniforme(c)), SANGRE[c])
+    return true
+  }
+
+  /** Lleva la malla de una cara a la tarjeta gráfica. */
+  private sube(cara: Cara) {
+    const gl = this.gl
+    const m = this.mallas.get(cara)!
+    m.cinta = gl.createVertexArray()
+    gl.bindVertexArray(m.cinta)
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
-    gl.bufferData(gl.ARRAY_BUFFER, this.malla.vertices, gl.STATIC_DRAW)
+    gl.bufferData(gl.ARRAY_BUFFER, m.malla.vertices, gl.STATIC_DRAW)
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer())
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, this.malla.indices, gl.STATIC_DRAW)
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.malla.indices, gl.STATIC_DRAW)
     for (let i = 0; i < 3; i++) {
       gl.enableVertexAttribArray(i)
       gl.vertexAttribPointer(i, 4, gl.FLOAT, false, POR_VERTICE * 4, i * 16)
     }
-    gl.enable(gl.BLEND)
-    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
-    return true
+    gl.bindVertexArray(null)
+  }
+
+  carga(cara: Cara, vasos: readonly Vaso[]) {
+    if (this.mallas.has(cara)) return
+    this.mallas.set(cara, { malla: creaMalla(vasos), cinta: null })
+    if (this.programas && !this.gl.isContextLost()) this.sube(cara)
+    this.despierta()
+  }
+
+  /** De 0 (de frente) a 1 (de espaldas). */
+  gira(giro: number) {
+    this.giro = giro
+    this.despierta()
   }
 
   /** Dos lienzos pequeños para desenfocar la luz de uno a otro. */
@@ -293,7 +324,7 @@ export class Pintor {
 
   encuadra(e: Encuadre) {
     this.encuadre = e
-    this.pide()
+    this.despierta()
   }
 
   /** Lo que hay que enseñar. El cambio es gradual, salvo la primera vez o en modo quieto. */
@@ -301,7 +332,7 @@ export class Pintor {
     const primera = this.objetivo === null
     this.objetivo = o
     if (primera || this.quieto) this.acerca(1)
-    this.pide()
+    this.despierta()
   }
 
   /** `quieto`: sin ondas ni transiciones (prefers-reduced-motion). */
@@ -313,6 +344,11 @@ export class Pintor {
       this.acerca(1)
     }
     this.pide()
+  }
+
+  /** Si ya está en marcha, el próximo fotograma recoge el cambio sin perder el ritmo del latido. */
+  private despierta() {
+    if (!this.enMarcha) this.pide()
   }
 
   private pide() {
@@ -330,7 +366,7 @@ export class Pintor {
     const dt = this.antes ? Math.min(0.05, (ahora - this.antes) / 1000) : 0
     this.antes = ahora
     if (dt > 0) this.acerca(1 - Math.exp(-dt * 5.5))
-    if (this.enMarcha) this.avance += dt * (this.valores.get('velocidad')?.[0] ?? 0)
+    if (this.enMarcha) this.avance += dt * SANGRE.velocidad
     this.pinta()
     if (this.enMarcha) this.turno = requestAnimationFrame(this.fotograma)
   }
@@ -339,29 +375,24 @@ export class Pintor {
   private acerca(k: number) {
     const o = this.objetivo
     if (!o) return
-    const lleva = (campo: Campo, destino: readonly number[]) => {
-      const v = this.valores.get(campo) ?? [...destino]
-      destino.forEach((d, i) => (v[i] = v[i]! + (d - v[i]!) * k))
-      this.valores.set(campo, v)
-    }
-    // Con el riego a la vista hacen falta también las ramas finas: son las que se vacían.
-    const de = (c: (typeof CAMPOS)[number]) => (c === 'fases' && o.riego ? o.aspecto.fasesRiego : o.aspecto[c])
-    for (const c of CAMPOS) lleva(c, lista(de(c), UNIFORMES[c] === 3))
-    for (const c of SUELTOS) lleva(c, [o.aspecto[c]])
+    this.hayRiego += ((o.riego ? 1 : 0) - this.hayRiego) * k
     let hay = 0
     for (let i = 0; i < MAX_ZONAS; i++) {
       const foco = o.foco[i] ?? 0
       hay = Math.max(hay, foco)
       this.foco[i]! += (foco - this.foco[i]!) * Math.min(1, k * 2)
+      const riego = o.riego?.[i] ?? 1
+      this.dato[i]! += ((riego < 0 ? 0 : 1) - this.dato[i]!) * k
       // La sangre se va despacio: es lo que hay que ver.
-      this.riego[i]! += ((o.riego?.[i] ?? 1) - this.riego[i]!) * (k === 1 ? 1 : k * 0.55)
+      if (riego >= 0) this.riego[i]! += (riego - this.riego[i]!) * (k === 1 ? 1 : k * 0.55)
     }
     this.hayFoco += (hay - this.hayFoco) * Math.min(1, k * 2)
   }
 
   private pinta() {
     const { gl, encuadre: e, programas } = this
-    if (!e || !this.objetivo || !programas || gl.isContextLost() || e.ancho < 1 || e.alto < 1) return
+    const cara = this.mallas.get(caraDe(this.giro))
+    if (!cara?.cinta || !e || !this.objetivo || !programas || gl.isContextLost() || e.ancho < 1 || e.alto < 1) return
     // Nitidez de pantalla retina, con un tope para no ahogar a un móvil o a un monitor enorme.
     const densidad = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(5_500_000 / (e.ancho * e.alto)))
     const w = Math.round(e.ancho * densidad)
@@ -373,42 +404,38 @@ export class Pintor {
       this.lienzo.height = h
       this.creaLuces(lw, lh)
     }
-    const valor = (c: Campo) => this.valores.get(c)![0]!
 
     gl.useProgram(programas.vasos)
     gl.uniform1f(this.u('uAvance'), this.avance)
     gl.uniform1f(this.u('uHayFoco'), this.hayFoco)
     gl.uniform1fv(this.u('uRiego'), this.riego)
     gl.uniform1fv(this.u('uFoco'), this.foco)
-    for (const c of CAMPOS) {
-      const v = this.valores.get(c)!
-      const sitio = this.u(uniforme(c))
-      if (v.length === 1) gl.uniform1f(sitio, v[0]!)
-      else if (v.length === 3) gl.uniform3fv(sitio, v)
-      else gl.uniform4fv(sitio, v)
-    }
-    gl.uniform2f(this.u('uEstira'), estiron(e.x, e.escala), estiron(e.ancho - e.x, e.escala))
+    gl.uniform1fv(this.u('uDato'), this.dato)
+    gl.uniform4fv(this.u('uFases'), SANGRE.fases.map((f, i) => f + (SANGRE.fasesRiego[i]! - f) * this.hayRiego))
+    const angulo = (gradosDe(this.giro) * Math.PI) / 180
+    const coseno = Math.cos(angulo)
+    gl.uniform2f(this.u('uEstira'), estiron(e.x, e.escala, coseno), estiron(e.ancho - e.x, e.escala, coseno))
     const textos = Array.from({ length: MAX_TEXTOS }, (_, i) => e.textos[i] ?? [-999, -999, -998, -998]).flat()
 
     const vasos = (pase: number, k: number) => {
       gl.useProgram(programas.vasos)
-      gl.bindVertexArray(this.cinta)
+      gl.bindVertexArray(cara.cinta)
       gl.uniform2f(this.u('uLienzo'), w * (k / densidad), h * (k / densidad))
       gl.uniform2f(this.u('uOrigen'), e.x * k, e.y * k)
       gl.uniform1f(this.u('uEscala'), e.escala * k)
+      gl.uniform4f(this.u('uGiro'), coseno, Math.sin(angulo) / (PERSPECTIVA * k), 500 * e.escala * k, 0)
       gl.uniform1f(this.u('uDensidad'), k)
       gl.uniform1f(this.u('uMinimo'), Math.max(0.5 * k, 0.5))
       gl.uniform4fv(this.u('uTextos'), textos.map((v) => v * k))
       gl.uniform1f(this.u('uPase'), pase)
-      gl.drawElements(gl.TRIANGLES, this.malla.indices.length, gl.UNSIGNED_INT, 0)
+      gl.drawElements(gl.TRIANGLES, cara.malla.indices.length, gl.UNSIGNED_INT, 0)
     }
     const borra = () => {
       gl.clearColor(0, 0, 0, 0)
       gl.clear(gl.COLOR_BUFFER_BIT)
     }
 
-    const conLuz = valor('halo') > 0.005 && this.luces.length === 2
-    if (conLuz) {
+    {
       gl.viewport(0, 0, lw, lh)
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.luces[0]!.marco)
       borra()
@@ -417,7 +444,7 @@ export class Pintor {
       gl.useProgram(programas.desenfoca)
       gl.bindVertexArray(this.nada)
       // Cuatro vueltas cada vez más anchas: juntas dan un desenfoque redondo, sin bordes cuadrados.
-      const paso = (valor('haloRadio') * densidad) / REDUCCION / 6
+      const paso = (SANGRE.haloRadio * densidad) / REDUCCION / 6
       for (const k of [paso, paso * 1.5, paso * 2, paso * 2.5])
         for (const [de, a, x, y] of [[0, 1, k / lw, 0], [1, 0, 0, k / lh]] as const) {
           gl.bindFramebuffer(gl.FRAMEBUFFER, this.luces[a]!.marco)
@@ -431,15 +458,12 @@ export class Pintor {
 
     gl.viewport(0, 0, w, h)
     borra()
-    if (valor('sombraAlfa') > 0.005) vasos(2, densidad)
-    if (conLuz) {
-      gl.useProgram(programas.suma)
-      gl.bindVertexArray(this.nada)
-      gl.bindTexture(gl.TEXTURE_2D, this.luces[0]!.textura)
-      gl.uniform1f(this.u('uHalo', programas.suma), valor('halo'))
-      gl.uniform1f(this.u('uAditivo', programas.suma), valor('aditivo'))
-      gl.drawArrays(gl.TRIANGLES, 0, 3)
-    }
+    vasos(2, densidad)
+    gl.useProgram(programas.suma)
+    gl.bindVertexArray(this.nada)
+    gl.bindTexture(gl.TEXTURE_2D, this.luces[0]!.textura)
+    gl.uniform1f(this.u('uHalo', programas.suma), SANGRE.halo)
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
     vasos(0, densidad)
   }
 

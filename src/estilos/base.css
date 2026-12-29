@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 @import './fuentes.css';
 
-/* Los colores viven en variables: cada aspecto da los suyos y Tailwind los usa por su nombre. */
+/* Los colores viven en variables (abajo) y Tailwind los usa por su nombre. */
 @theme inline {
   --color-*: initial;
   --color-fondo: var(--fondo);
@@ -15,6 +15,7 @@
   --color-arteria: var(--arteria);
   --color-vena: var(--vena);
   --color-vacio: var(--vacio);
+  --color-sin-dato: var(--sin-dato);
   --font-titular: 'Cifras', 'Faculty Glyphic', 'Optima', 'Candara', serif;
   --font-texto: 'Commissioner', 'Segoe UI', system-ui, sans-serif;
   /* Los únicos tamaños de letra de la web. */
@@ -26,7 +27,7 @@
   --text-destacado: 1.25rem;
   --text-subtitulo: 1.75rem;
   --text-seccion: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
-  --text-titular: clamp(2.05rem, 0.35rem + 3.6vw, 3.5rem);
+  --text-titular: clamp(2.05rem, min(0.35rem + 3.6vw, 1rem + 5.2svh), 3.5rem);
 }
 
 /* Margen lateral de toda la web. En pantallas muy anchas el contenido no pasa de 1600 px. */
@@ -40,7 +41,7 @@
 }
 
 /* Paño de quirófano: verde porque es el complementario de la sangre. */
-:root[data-aspecto='quirofano'] {
+:root {
   color-scheme: light;
   --fondo: #cfe2db;
   --superficie: #f4faf7;
@@ -53,32 +54,12 @@
   --arteria: #b00d2c;
   --vena: #6d1230;
   --vacio: #16629e;
+  --sin-dato: #688a80;
   --cuerpo-arriba: rgb(255 255 255 / 0.72);
   --cuerpo-abajo: rgb(255 255 255 / 0.5);
   --cuerpo-borde: rgb(255 255 255 / 0.95);
   --cuerpo-sombra: drop-shadow(0 14px 26px rgb(16 62 50 / 0.2));
   --zona: rgb(255 255 255 / 0.9);
-}
-
-/* Placa de angiografía: película azul noche. */
-:root[data-aspecto='angiografia'] {
-  color-scheme: dark;
-  --fondo: #0c1624;
-  --superficie: #16243a;
-  --tinta: #e8f0f7;
-  --suave: #a9bccd;
-  --linea: rgb(190 215 238 / 0.24);
-  --accion: #e8f0f7;
-  --sobre-accion: #0c1624;
-  --foco: #8fd0ff;
-  --arteria: #ff6a78;
-  --vena: #d77a9c;
-  --vacio: #5cb8ff;
-  --cuerpo-arriba: rgb(150 190 226 / 0.2);
-  --cuerpo-abajo: rgb(120 165 205 / 0.09);
-  --cuerpo-borde: rgb(170 208 240 / 0.4);
-  --cuerpo-sombra: none;
-  --zona: rgb(150 200 240 / 0.2);
 }
 
 @layer base {
@@ -92,7 +73,7 @@
     accent-color: var(--accion);
     caret-color: var(--arteria);
     scrollbar-color: color-mix(in srgb, var(--tinta) 45%, transparent) transparent;
-    transition: background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1), color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    scrollbar-gutter: stable;
   }
   ::selection {
     background: var(--tinta);
@@ -125,145 +106,6 @@
   }
 }
 
-/* La silueta: cuerpo, vasos y zonas ocupan el mismo sitio, uno encima de otro. */
-.silueta {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  animation: aparece 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.silueta > * {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.silueta > canvas {
-  pointer-events: none;
-}
-@keyframes aparece {
-  from {
-    opacity: 0;
-  }
-}
-.cuerpo-arriba {
-  stop-color: var(--cuerpo-arriba);
-}
-.cuerpo-abajo {
-  stop-color: var(--cuerpo-abajo);
-}
-.cuerpo {
-  stroke: var(--cuerpo-borde);
-  stroke-width: 1.4;
-  filter: var(--cuerpo-sombra);
-}
-/* La luz de cada zona va debajo de los vasos; lo que se pulsa, encima y transparente. */
-.zona-luz {
-  fill: var(--zona);
-  opacity: 0;
-  transition: opacity 0.25s ease-out;
-}
-.zona-luz[data-activa] {
-  opacity: 1;
-}
-/* El trazo invisible agranda la diana: una oreja mide menos que la yema de un dedo. */
-.zona {
-  fill: transparent;
-  stroke: transparent;
-  stroke-width: 3;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-  outline: none;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.zona[data-pequena]:not(:focus-visible) {
-  stroke-width: 18;
-}
-.zona:focus-visible {
-  stroke: var(--foco);
-}
-
-/*
- * Portada. En el móvil, el titular y el cuerpo enseguida: la entrada espera debajo, para que
- * la silueta se vea sin bajar. En el escritorio, el texto a un lado y el cuerpo en su hueco.
- */
-.portada {
-  position: relative;
-  display: grid;
-  isolation: isolate;
-  grid-template:
-    'titular' auto 'boton' auto 'zona' auto 'cuerpo' min(148vw, 640px) 'tabla' auto 'entrada' auto
-    / minmax(0, 1fr);
-  padding: 0.75rem var(--margen) 2.5rem;
-}
-.portada > .silueta {
-  z-index: -1;
-}
-.portada-texto {
-  display: contents;
-}
-.portada-titular {
-  grid-area: titular;
-}
-.portada-entrada {
-  grid-area: entrada;
-  margin-top: 1.5rem;
-}
-.portada-boton {
-  grid-area: boton;
-  justify-self: start;
-  margin-top: 1.25rem;
-}
-.portada-zona {
-  grid-area: zona;
-  min-height: 2.25rem;
-  margin: 1.25rem 0 0.75rem;
-}
-/* Reserva el sitio de la segunda línea: si no, el cuerpo saltaría al tocar una zona. */
-.portada-zona[data-dos-lineas] {
-  min-height: 3.875rem;
-}
-.portada-tabla {
-  grid-area: tabla;
-  margin-top: 1.5rem;
-}
-.portada-tabla:empty {
-  margin: 0;
-}
-.portada-hueco {
-  grid-area: cuerpo;
-  pointer-events: none;
-}
-@media (min-width: 64rem) {
-  .portada {
-    grid-template: 'texto cuerpo zona' 1fr 'texto cuerpo tabla' 1.4fr / minmax(0, 1fr) clamp(19rem, 27vw, 27rem) clamp(15.5rem, 19vw, 17rem);
-    column-gap: clamp(1rem, 2vw, 2.5rem);
-    height: clamp(38rem, 100svh - 4.5rem, 62rem);
-    padding: 1.25rem var(--margen) 1.5rem;
-  }
-  .portada-texto {
-    display: block;
-    grid-area: texto;
-    align-self: center;
-    justify-self: start;
-  }
-  .portada-entrada {
-    margin-top: 1.25rem;
-  }
-  .portada-boton {
-    margin-top: 1.75rem;
-  }
-  .portada-zona {
-    align-self: end;
-    margin: 0;
-  }
-  .portada-tabla {
-    align-self: start;
-    margin-top: 1.25rem;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
@@ -273,9 +115,28 @@
 }
 
 /* Piezas */
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.icono {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .boton {
   display: inline-flex;
   align-items: center;
+  gap: 0.5rem;
   min-height: 3rem;
   padding: 0.5rem 1.375rem;
   border: 1.5px solid var(--accion);
@@ -326,88 +187,40 @@
   font-weight: 600;
   text-align: center;
 }
-.acierto {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  font-variant-numeric: tabular-nums;
-}
-.acierto caption {
-  padding-bottom: 0.5rem;
-  font-weight: 600;
-  text-align: left;
-}
-.acierto th, .acierto td {
-  padding: 0.4rem 0.75rem 0.4rem 0;
-  border-top: 1px solid var(--linea);
-  font-weight: 400;
-  text-align: left;
-}
-.acierto td:last-child {
-  padding-right: 0;
-  color: var(--suave);
-  font-size: 0.875rem;
-  text-align: right;
-}
-.acierto .acierto-valor {
-  font-weight: 700;
-}
-.leyenda {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  font-size: 0.875rem;
-}
-.leyenda span::before {
-  content: '';
-  display: inline-block;
-  width: 1.25rem;
-  height: 0.1875rem;
-  margin-right: 0.5rem;
-  border-radius: 999px;
-  background: var(--trazo);
-  vertical-align: middle;
-}
-/* El fondo sobresale un poco por los lados para que el texto no toque su borde. */
-.acierto tr[data-activa] {
-  --aqui: color-mix(in srgb, var(--superficie) 60%, var(--fondo));
-  background: var(--aqui);
-  box-shadow: -0.75rem 0 0 var(--aqui), 0.75rem 0 0 var(--aqui);
-}
-.campo {
-  width: 100%;
-  min-height: 3.25rem;
-  padding: 0.75rem 1.25rem;
+/* Un botón redondo con un icono. */
+.redondo {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
   border: 1.5px solid var(--accion);
   border-radius: 999px;
-  background: var(--superficie);
-  color: var(--tinta);
-  font-size: 1.0625rem;
+  transition: background-color 0.2s ease-out;
 }
-.campo::placeholder {
-  color: var(--suave);
-  opacity: 1;
+.redondo:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accion) 10%, transparent);
 }
-.ficha {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+.redondo:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+/* Una palabra que se pulsa dentro de una frase. */
+.enlace {
   min-height: 2.75rem;
-  padding: 0 0.875rem 0 1.125rem;
-  border-radius: 999px;
-  background: var(--accion);
-  color: var(--sobre-accion);
   font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
 }
-.ficha svg {
-  width: 0.75rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.75;
-  stroke-linecap: round;
+.enlace:hover {
+  text-decoration-thickness: 2px;
 }
+
+/* Una imagen con su sello. Recta: es una placa, no una tarjeta. */
 .miniatura {
   position: relative;
+  display: block;
+  width: 100%;
   aspect-ratio: 1;
   background: var(--superficie);
 }
@@ -426,6 +239,7 @@
   color: #10211c;
   font-size: 0.6875rem;
   font-weight: 700;
+  line-height: 1.45;
   letter-spacing: 0.04em;
 }
 .sello-sintetica {

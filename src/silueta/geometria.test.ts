@@ -1,12 +1,19 @@
 import { describe, expect, it } from 'vitest'
 import { REGION_DE, REGIONES } from '../datos/vocabulario.ts'
+import espalda from './datos/espalda.json' with { type: 'json' }
 import frente from './datos/frente.json' with { type: 'json' }
 import { creaMalla, type DatosSilueta, leeVasos, POR_VERTICE } from './geometria.ts'
 
-const datos = frente as unknown as DatosSilueta
-const vasos = leeVasos(datos)
+it('las dos caras numeran las zonas igual y juntas enseñan todas las que se pueden pulsar', () => {
+  expect(espalda.orden).toEqual(frente.orden)
+  const vistas = new Set([...Object.keys(frente.zonas), ...Object.keys(espalda.zonas)])
+  expect([...vistas].sort()).toEqual([...frente.orden].sort())
+})
 
-describe('silueta de frente', () => {
+describe.each([frente, espalda])('silueta de $cara', (json) => {
+  const datos = json as unknown as DatosSilueta
+  const vasos = leeVasos(datos)
+
   it('cada vaso tiene sitio, grosor y zona', () => {
     expect(vasos.length).toBeGreaterThan(500)
     for (const v of vasos) {

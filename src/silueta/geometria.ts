@@ -5,11 +5,13 @@
  */
 import type { Localizacion } from '../datos/vocabulario.ts'
 
+export type Cara = 'frente' | 'espalda'
+
 /** [código, distancia al corazón, orden de riego ‰, tramos por zona, puntos dx·dy·grosor] */
 export type CadenaCompacta = [number, number, number, number[], number[]]
 
 export interface DatosSilueta {
-  cara: string
+  cara: Cara
   orden: Localizacion[]
   contorno: string
   zonas: Partial<Record<Localizacion, { d: string; centro: number[] }>>
@@ -71,8 +73,8 @@ export function leeVasos(datos: DatosSilueta): Vaso[] {
 /** Media anchura del cuerpo y del dibujo entero. Lo que sale por los lados se estira hasta el borde del lienzo. */
 export const CUERPO = 236
 const DIBUJO = 899
-/** Cuánto hay que estirar para llegar al borde, que está a `px` píxeles del eje del cuerpo. */
-export const estiron = (px: number, escala: number) => Math.max(1, (px / escala + 30 - CUERPO) / (DIBUJO - CUERPO))
+/** Cuánto hay que estirar para llegar al borde, que está a `px` píxeles del eje del cuerpo (girado, `coseno` < 1). */
+export const estiron = (px: number, escala: number, coseno = 1) => Math.max(1, (px / escala + 30 - CUERPO * coseno) / (DIBUJO - CUERPO))
 
 /** Números por vértice: x, y, normal x, normal y | lado, radio, distancia, umbral | vena, fase, zona, fuera */
 export const POR_VERTICE = 12

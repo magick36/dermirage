@@ -1,13 +1,20 @@
 /**
- * Los vasos principales, trazados a mano sobre el cuerpo (vista de frente).
+ * Los vasos principales, trazados a mano sobre el cuerpo, de frente y de espaldas.
  * Solo se escribe el lado x > 0: el otro se refleja, y una ondulación suave evita
  * que parezcan calcados. Está inspirado en la anatomía, pero simplificado.
  */
+import type { Cara } from './cuerpo.ts'
+
 export type Tipo = 'arteria' | 'vena'
 export type Linea = ReadonlyArray<readonly [number, number]>
+interface Trazado {
+  /** Vasos de la línea media: no se reflejan. La primera línea de cada tipo sale del corazón. */
+  centrales: Record<Tipo, Linea[]>
+  /** Vasos pares. Cada línea se engancha al vaso ya trazado que le quede más cerca. */
+  pares: Record<Tipo, Linea[]>
+}
 
-/** Vasos de la línea media: no se reflejan. La primera línea de cada tipo sale del corazón. */
-export const CENTRALES: Record<Tipo, Linea[]> = {
+const FRENTE_CENTRALES: Trazado['centrales'] = {
   arteria: [
     [[9, 243], [5, 224], [4, 208], [8, 199], [11, 206], [10.5, 226], [9, 262], [7, 300], [4, 345], [1, 380], [0, 404]],
     // corazón
@@ -28,8 +35,7 @@ export const CENTRALES: Record<Tipo, Linea[]> = {
   ],
 }
 
-/** Vasos pares. Cada línea se engancha al vaso ya trazado que le quede más cerca. */
-export const PARES: Record<Tipo, Linea[]> = {
+const FRENTE_PARES: Trazado['pares'] = {
   arteria: [
     // carótida, sien y cuero cabelludo
     [[7, 199], [10, 184], [14, 160], [16, 136], [20, 114], [29, 96], [35, 78], [37, 57], [33, 35], [22, 18], [7, 9]],
@@ -81,6 +87,90 @@ export const PARES: Record<Tipo, Linea[]> = {
     [[44, 478], [52, 440], [56, 400], [58, 360], [62, 312], [66, 272], [71, 236]],
     [[-6, 232], [24, 232], [52, 238], [72, 252]],
   ],
+}
+
+/** De espaldas el corazón queda al otro lado, y se ven la columna, las costillas y los omóplatos. */
+const ESPALDA: Trazado = {
+  centrales: {
+    arteria: [
+      [[-9, 243], [-6, 224], [-3, 208], [-6, 199], [-9, 206], [-8, 226], [-6, 262], [-5, 300], [-3, 345], [-1, 380], [0, 404]],
+      // corazón
+      [[-9, 240], [-19, 239], [-27, 250], [-23, 265], [-13, 275]],
+      [[-9, 240], [0, 247], [1, 259], [-5, 270], [-12, 278]],
+    ],
+    vena: [
+      [[4, 240], [9, 222], [10, 204], [9, 192]],
+      [[5, 246], [9, 270], [9, 310], [8, 352], [6, 384], [5, 408]],
+    ],
+  },
+  pares: {
+    arteria: [
+      // carótida y occipital
+      [[6, 199], [10, 184], [14, 160], [17, 138], [21, 118], [29, 100], [35, 80], [36, 58], [29, 37], [17, 21], [6, 12]],
+      [[24, 110], [15, 95], [12, 76], [17, 58], [14, 40], [6, 29]],
+      // subclavia, humeral, radial e índice
+      [[8, 196], [22, 181], [48, 175], [76, 182], [98, 202], [110, 234], [118, 268], [126, 304], [136, 338], [147, 368],
+        [154, 404], [161, 436], [166, 462], [174, 486], [184, 506], [194, 537], [199.6, 560]],
+      // cubital y dedos
+      [[134, 332], [137, 362], [144, 398], [152, 432], [157, 460], [162, 486], [163.5, 510], [166.4, 551]],
+      [[169, 474], [186, 490], [199, 512], [206, 528]],
+      [[178, 509], [186, 546], [190.8, 570]],
+      [[170, 508], [175.5, 545], [178.6, 566]],
+      // alrededor del omóplato: borde de fuera, borde de dentro y espina
+      [[62, 178], [74, 194], [80, 214], [75, 238], [65, 262], [54, 284]],
+      [[24, 181], [30, 204], [32, 230], [38, 257], [49, 280]],
+      [[76, 206], [62, 209], [48, 219], [42, 238]],
+      // costillas y lumbares: salen de la columna y bajan hacia los lados
+      [[4, 214], [16, 215], [28, 220]],
+      [[4, 240], [28, 244], [56, 257], [80, 276]],
+      [[4, 262], [30, 266], [58, 279], [78, 297]],
+      [[4, 284], [30, 289], [55, 301], [73, 317]],
+      [[4, 306], [28, 311], [51, 322], [67, 336]],
+      [[3, 330], [26, 334], [47, 343], [64, 354]],
+      [[2, 354], [25, 357], [47, 365], [66, 378]],
+      [[1, 377], [24, 381], [47, 391], [71, 406]],
+      // ilíaca, femoral, hueco de la rodilla y tibial posterior
+      [[0, 404], [12, 419], [28, 440], [42, 466], [50, 500], [54, 545], [52, 600], [48, 650], [46, 695], [47, 735],
+        [46, 764], [41, 798], [38, 836], [40, 880], [42, 918], [42, 950], [45, 982]],
+      // peronea
+      [[47, 748], [56, 780], [62, 818], [60, 862], [56, 905], [55, 940], [58, 974]],
+      // glúteas, superior e inferior
+      [[20, 428], [38, 431], [56, 438], [72, 452], [82, 470]],
+      [[36, 452], [44, 470], [56, 486], [68, 496]],
+      [[30, 442], [24, 464], [20, 486], [26, 504]],
+      // perforantes del muslo
+      [[53, 522], [67, 548], [77, 588], [76, 638], [68, 690]],
+      [[53, 560], [38, 588], [28, 628], [28, 672]],
+    ],
+    vena: [
+      // yugular
+      [[9, 194], [15, 184], [22, 166], [25, 146], [27, 126], [34, 106], [40, 86], [41, 60], [35, 38], [24, 22]],
+      [[26, 118], [8, 106], [5, 84], [8, 62], [3, 44]],
+      // cefálica y basílica
+      [[14, 188], [40, 183], [74, 190], [104, 210], [122, 240], [129, 280], [137, 318], [148, 352], [158, 392],
+        [166, 430], [171, 456], [179, 477], [189, 508], [196, 536]],
+      [[92, 204], [101, 240], [107, 280], [117, 322], [127, 352], [132, 392], [141, 428], [150, 456], [156, 484], [160, 506]],
+      // a los lados de la columna y por los omóplatos
+      [[9, 252], [15, 282], [14, 316], [13, 350], [15, 382]],
+      [[9, 226], [32, 226], [56, 232], [72, 246]],
+      [[13, 296], [34, 300], [54, 311], [68, 326]],
+      [[13, 342], [32, 346], [50, 355], [66, 366]],
+      // femoral y poplítea
+      [[5, 408], [18, 424], [34, 449], [44, 476], [45, 510], [44, 560], [42, 610], [41, 660], [42, 704], [43, 736]],
+      // safena menor, por el centro de la pantorrilla, y mayor, por dentro
+      [[43, 730], [50, 762], [51, 800], [49, 842], [51, 886], [58, 924], [62, 956], [66, 984]],
+      [[42, 494], [29, 540], [22, 600], [23, 655], [26, 705], [28, 742], [26, 790], [31, 840], [37, 890], [37, 934], [39, 968]],
+      [[44, 520], [58, 548], [68, 590], [70, 640], [62, 694]],
+      // glúteas
+      [[24, 432], [42, 452], [62, 474], [76, 494]],
+      [[14, 420], [36, 420], [58, 424], [78, 438]],
+    ],
+  },
+}
+
+export const TRAZADO: Record<Cara, Trazado> = {
+  frente: { centrales: FRENTE_CENTRALES, pares: FRENTE_PARES },
+  espalda: ESPALDA,
 }
 
 /**
